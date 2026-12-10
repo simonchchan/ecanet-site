@@ -900,64 +900,83 @@
       color: var(--ink-secondary);
     }
 
-    /* Training & Checklist Lead Magnet */
-    .training-grid {
+    /* Training & Checklist (Option 2: Dual-Track Catalog + In-House Customizer) */
+    .training-dual {
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.26fr 0.74fr;
       gap: 28px;
-      align-items: stretch;
+      align-items: start;
     }
-    .course-panel {
-      background: var(--bg-white);
-      border: 1px solid var(--border);
-      padding: 38px 34px;
+    .training-main {
       display: flex;
       flex-direction: column;
+      gap: 20px;
+    }
+    .flagship-course {
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--crimson);
+      padding: 32px 30px;
+    }
+    .flagship-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
     }
     .course-badge {
       display: inline-block;
-      align-self: flex-start;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: var(--crimson-soft);
+      border: 1px solid rgba(230, 0, 0, 0.28);
+      color: var(--crimson);
+    }
+    .course-badge-muted {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
       text-transform: uppercase;
       padding: 4px 10px;
       background: var(--bg-stone);
       border: 1px solid var(--border-strong);
-      color: var(--ink-primary);
-      margin-bottom: 18px;
+      color: var(--ink-secondary);
     }
     .course-title {
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 700;
       color: var(--ink-primary);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       line-height: 1.25;
     }
     .course-desc {
-      font-size: 14.5px;
+      font-size: 14.2px;
       color: var(--ink-secondary);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
     .course-syllabus {
       list-style: none;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       border-top: 1px solid var(--border);
-      padding-top: 18px;
-      flex: 1;
+      padding-top: 14px;
     }
     .course-syllabus li {
       position: relative;
-      padding: 6px 0 6px 18px;
-      font-size: 13.8px;
+      padding: 5px 0 5px 18px;
+      font-size: 13.5px;
       color: var(--ink-primary);
     }
     .course-syllabus li::before {
       content: '';
       position: absolute;
       left: 0;
-      top: 15px;
+      top: 14px;
       width: 6px;
       height: 6px;
       background: var(--crimson);
@@ -967,8 +986,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
-      padding-top: 18px;
+      gap: 12px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
     }
     .course-host {
@@ -976,10 +995,219 @@
       color: var(--ink-muted);
     }
 
+    /* Evergreen Catalog Directory */
+    .catalog-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      padding: 28px 30px;
+    }
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 16px;
+    }
+    .catalog-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .catalog-heading {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-stone);
+      border: 1px solid var(--border-strong);
+      padding: 3px 9px;
+    }
+    .catalog-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .filter-btn {
+      background: var(--bg-stone);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 12px;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+    .filter-btn.active {
+      background: var(--bg-obsidian);
+      border-color: var(--bg-obsidian);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .catalog-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .catalog-row {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.18s ease, padding-left 0.18s ease;
+    }
+    .catalog-row:last-child { border-bottom: none; }
+    .catalog-row:hover {
+      background: var(--bg-stone);
+      padding-left: 14px;
+    }
+    .cat-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--crimson);
+      line-height: 1;
+    }
+    .cat-info-top {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .cat-name {
+      font-size: 14.8px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      padding: 1px 7px;
+      background: var(--bg-white);
+    }
+    .cat-desc {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .cat-go {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .catalog-row:hover .cat-go { color: var(--crimson); }
+    .catalog-foot {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .catalog-foot-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Right Side Column: In-House Training + Compact Checklist */
+    .training-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .inhouse-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--bg-obsidian);
+      padding: 28px 26px;
+    }
+    .inhouse-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .inhouse-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    .inhouse-desc {
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+    }
+    .inhouse-topics {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .inhouse-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 6px;
+      font-size: 13.2px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .inhouse-opt:hover { background: var(--bg-stone); }
+    .inhouse-opt input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 3px;
+      accent-color: var(--crimson);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .inhouse-cpt-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
     .checklist-panel {
       background: var(--bg-obsidian);
       color: #FFFFFF;
-      padding: 38px 34px;
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
       border-top: 3px solid var(--crimson);
@@ -990,43 +1218,23 @@
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--crimson);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .checklist-title {
       font-family: var(--font-serif);
-      font-size: 27px;
+      font-size: 23px;
       font-weight: 700;
       line-height: 1.25;
       color: #FFFFFF;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .checklist-desc {
-      font-size: 14px;
+      font-size: 13.3px;
       color: var(--ink-light-muted);
-      margin-bottom: 24px;
-    }
-    .checklist-points {
-      list-style: none;
-      margin-bottom: 28px;
-      flex: 1;
-    }
-    .checklist-points li {
-      font-size: 13.5px;
-      color: #E8E6E1;
-      padding: 7px 0 7px 18px;
-      position: relative;
-    }
-    .checklist-points li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 15px;
-      width: 6px;
-      height: 6px;
-      background: var(--crimson);
+      margin-bottom: 18px;
     }
     .checklist-cta-wrap {
-      padding-top: 20px;
+      padding-top: 14px;
       border-top: 1px solid var(--border-dark);
     }
 
@@ -1414,7 +1622,7 @@
     @media (max-width: 1024px) {
       .hero-grid,
       .founder-grid,
-      .training-grid,
+      .training-dual,
       .contact-grid {
         grid-template-columns: 1fr;
         gap: 36px;
@@ -1436,7 +1644,9 @@
       .container { padding: 0 20px; }
       .hero { padding-top: calc(var(--nav-h) + 44px); padding-bottom: 60px; }
       .section { padding: 68px 0; }
-      .specialty-card, .form-card, .course-panel, .checklist-panel { padding: 26px 22px; }
+      .specialty-card, .form-card, .flagship-course, .catalog-box, .inhouse-card, .checklist-panel { padding: 24px 20px; }
+      .catalog-row { grid-template-columns: 26px 1fr; }
+      .cat-go { grid-column: 2; margin-top: 4px; }
       .form-row-2 { grid-template-columns: 1fr; }
       .extended-grid { grid-template-columns: 1fr; }
       .reg-row { grid-template-columns: 1fr; gap: 4px; }
@@ -1826,44 +2036,112 @@
       </div>
     </section>
 
-    <!-- TRAINING & INTERACTIVE CHECKLIST -->
+    <!-- TRAINING & INTERACTIVE CHECKLIST (OPTION 2: DUAL-TRACK) -->
     <section class="section section-stone" id="training">
       <div class="container">
         <div class="sec-header reveal">
-          <div class="eyebrow"><span class="eyebrow-bar"></span><span data-i18n="tr_eyebrow">實戰培訓與免費自檢工具</span></div>
-          <h2 class="sec-title" data-i18n="tr_heading">把 18+ 年巡查實戰經驗，轉化為團隊的合規免疫力</h2>
-          <p class="sec-desc" data-i18n="tr_desc">無論您需要立即檢視機構的巡查準備度，抑或為 RO、MIC 及合規團隊提供系統化實戰培訓，均可由此起步。</p>
+          <div class="eyebrow"><span class="eyebrow-bar"></span><span data-i18n="tr_eyebrow">實戰培訓・持續擴充課程庫</span></div>
+          <h2 class="sec-title" data-i18n="tr_heading">把 18+ 年監管實戰經驗，轉化為團隊的合規免疫力</h2>
+          <p class="sec-desc" data-i18n="tr_desc">我們的 Payhip 線上合規學院持續上架全新實戰課題，同時為香港持牌法團及基金提供量身定制的企業內訓與自檢工具。</p>
         </div>
 
-        <div class="training-grid">
-          <!-- Payhip Course -->
-          <div class="course-panel reveal">
-            <span class="course-badge" data-i18n="course_badge">線上實戰課程 · PAYHIP</span>
-            <h3 class="course-title" data-i18n="course_title">Handling SFC Inspection — 應對證監會巡查實戰指南</h3>
-            <p class="course-desc" data-i18n="course_desc">專為香港持牌法團負責人員 (RO)、核心職能主管 (MIC) 及合規人員設計，拆解證監會巡查的真實邏輯、高危雷區與高效應對框架。</p>
-            <ul class="course-syllabus">
-              <li data-i18n="syl_1">巡查通知落實後首 14 日黃金準備流程與文件清單管理</li>
-              <li data-i18n="syl_2">SFC 審查員常見提問拆解、RO/MIC 現場應答紅線與溝通技巧</li>
-              <li data-i18n="syl_3">常見合規缺失 (Findings) 案例復盤及撰寫具說服力的整改回覆</li>
-            </ul>
-            <div class="course-foot">
-              <span class="course-host" data-i18n="course_host">由 Payhip 安全託管・即時瀏覽全部課程</span>
-              <a href="https://payhip.com/ECANETComplianceService" target="_blank" rel="noopener noreferrer" class="btn btn-obsidian btn-sm" data-i18n="course_cta">前往 Payhip 查看課程 ↗</a>
+        <div class="training-dual">
+          <!-- LEFT COLUMN: Flagship Course + Evergreen Multi-Series Catalog -->
+          <div class="training-main">
+            <!-- Flagship Spotlight -->
+            <div class="flagship-course reveal">
+              <div class="flagship-badges">
+                <span class="course-badge" data-i18n="course_badge">主打旗艦課程 · PAYHIP</span>
+                <span class="course-badge-muted" data-i18n="course_badge_sub">最受 RO / MIC 歡迎</span>
+              </div>
+              <h3 class="course-title" data-i18n="course_title">Handling SFC Inspection — 應對證監會巡查實戰指南</h3>
+              <p class="course-desc" data-i18n="course_desc">專為香港持牌法團負責人員 (RO)、核心職能主管 (MIC) 及合規人員設計，拆解證監會巡查的真實邏輯、高危雷區與高效應對框架。</p>
+              <ul class="course-syllabus">
+                <li data-i18n="syl_1">巡查通知落實後首 14 日黃金準備流程與文件清單管理</li>
+                <li data-i18n="syl_2">SFC 審查員常見提問拆解、RO/MIC 現場應答紅線與溝通技巧</li>
+                <li data-i18n="syl_3">常見合規缺失 (Findings) 案例復盤及撰寫具說服力的整改回覆</li>
+              </ul>
+              <div class="course-foot">
+                <span class="course-host" data-i18n="course_host">Payhip 安全託管・購買後即時無限次觀看</span>
+                <a href="https://payhip.com/b/AoKMz" target="_blank" rel="noopener noreferrer" class="btn btn-crimson btn-sm" data-i18n="course_cta_flagship">了解旗艦課程詳情 ↗</a>
+              </div>
+            </div>
+
+            <!-- Multi-Course Series Catalog (Continuously Updated) -->
+            <div class="catalog-box reveal">
+              <div class="catalog-head">
+                <div class="catalog-title-wrap">
+                  <span class="catalog-heading" data-i18n="cat_heading">線上實戰課程系列目錄</span>
+                  <span class="live-pill"><i class="dot-crimson"></i><em style="font-style:normal" data-i18n="cat_live">持續上新中</em></span>
+                </div>
+                <span style="font-size:12px; color:var(--ink-muted);" data-i18n="cat_sub_note">涵蓋多元合規主題・不定期新增課題</span>
+              </div>
+
+              <div class="catalog-filters" role="group" aria-label="Course Category Filter">
+                <button type="button" class="filter-btn active" data-cat="all" onclick="filterCourses('all')" data-i18n="flt_all">全部系列</button>
+                <button type="button" class="filter-btn" data-cat="inspection" onclick="filterCourses('inspection')" data-i18n="flt_insp">巡查應對</button>
+                <button type="button" class="filter-btn" data-cat="sales" onclick="filterCourses('sales')" data-i18n="flt_sales">銷售合規</button>
+                <button type="button" class="filter-btn" data-cat="fund" onclick="filterCourses('fund')" data-i18n="flt_fund">基金管理</button>
+                <button type="button" class="filter-btn" data-cat="licensing" onclick="filterCourses('licensing')" data-i18n="flt_lic">牌照與 AML</button>
+              </div>
+
+              <!-- Dynamically rendered from COURSE_CATALOG array in <script> -->
+              <div class="catalog-list" id="courseCatalogList"></div>
+
+              <div class="catalog-foot">
+                <span class="catalog-foot-note" data-i18n="cat_foot_note">課程數量持續增加中，請前往 Payhip 總店查看最新上架項目</span>
+                <a href="https://payhip.com/ECANETComplianceService" target="_blank" rel="noopener noreferrer" class="btn btn-obsidian btn-sm" data-i18n="cat_foot_cta">前往 Payhip 瀏覽全部課程 ↗</a>
+              </div>
             </div>
           </div>
 
-          <!-- 8-Point Interactive Checklist Lead Magnet -->
-          <div class="checklist-panel reveal">
-            <div class="checklist-badge" data-i18n="cl_badge">免費互動評估工具</div>
-            <h3 class="checklist-title" data-i18n="cl_title">SFC 巡查前 8 點合規自檢清單</h3>
-            <p class="checklist-desc" data-i18n="cl_desc">花 2 分鐘在線上快速核對證監會巡查最高頻抽查的 8 大防線，即時識別機構當前的潛在缺口。</p>
-            <ul class="checklist-points">
-              <li data-i18n="cl_p1">涵蓋 FMCC、銷售合適性、PDD、AML/PI 及 MIC 管治要點</li>
-              <li data-i18n="cl_p2">自動計算當前合規準備度評分與風險提示</li>
-              <li data-i18n="cl_p3">可直接預約 Simon Chan 進行 15 分鐘保密差距覆核</li>
-            </ul>
-            <div class="checklist-cta-wrap">
-              <button type="button" class="btn btn-crimson" style="width:100%" onclick="openModal('checklistModal')" data-i18n="cl_btn">立即開啟 8 點自檢清單 →</button>
+          <!-- RIGHT COLUMN: Corporate In-House Training + Compact 8-Point Checklist -->
+          <div class="training-side">
+            <!-- Corporate In-House Training Customizer -->
+            <div class="inhouse-card reveal">
+              <div class="inhouse-eyebrow" data-i18n="inh_eyebrow">企業定制內訓 · 機構包班</div>
+              <h3 class="inhouse-title" data-i18n="inh_title">為貴機構量身設計合規實戰工作坊</h3>
+              <p class="inhouse-desc" data-i18n="inh_desc">針對 RO、MIC、合規部及前線團隊，按貴司牌照類型與實際業務痛點提供線上或現場專題內訓。勾選感興趣的主題即可快速查詢：</p>
+
+              <div class="inhouse-topics" id="inhouseTopics">
+                <label class="inhouse-opt">
+                  <input type="checkbox" class="inh-box" checked />
+                  <span data-i18n="inh_t1">SFC 巡查應對與 RO/MIC 模擬訪談</span>
+                </label>
+                <label class="inhouse-opt">
+                  <input type="checkbox" class="inh-box" />
+                  <span data-i18n="inh_t2">銷售合規、複雜產品 PDD 與合適性評估</span>
+                </label>
+                <label class="inhouse-opt">
+                  <input type="checkbox" class="inh-box" />
+                  <span data-i18n="inh_t3">第 9 類基金管理合規與 FMCC 實務</span>
+                </label>
+                <label class="inhouse-opt">
+                  <input type="checkbox" class="inh-box" />
+                  <span data-i18n="inh_t4">反洗錢 (AML/CFT) 與機構風險評估 (IRA)</span>
+                </label>
+                <label class="inhouse-opt">
+                  <input type="checkbox" class="inh-box" />
+                  <span data-i18n="inh_t5">證監會最新監管執法案例與高級管理層責任</span>
+                </label>
+              </div>
+
+              <div class="inhouse-cpt-note">
+                <span class="dot-crimson"></span>
+                <span data-i18n="inh_cpt">可配合持牌法團年度持續專業培訓 (CPT) 主題安排</span>
+              </div>
+
+              <button type="button" class="btn btn-outline" style="width:100%" onclick="sendInhouseToForm()" data-i18n="inh_btn">預約企業定制內訓方案 →</button>
+            </div>
+
+            <!-- Compact 8-Point Interactive Checklist Card -->
+            <div class="checklist-panel reveal">
+              <div class="checklist-badge" data-i18n="cl_badge">免費互動評估工具</div>
+              <h3 class="checklist-title" data-i18n="cl_title">SFC 巡查前 8 點合規自檢清單</h3>
+              <p class="checklist-desc" data-i18n="cl_desc_compact">2 分鐘線上自查證監會最高頻抽查的 8 大防線，即時計算準備度評分，並可將缺口直接傳送給 Simon Chan 保密覆核。</p>
+              <div class="checklist-cta-wrap">
+                <button type="button" class="btn btn-crimson" style="width:100%" onclick="openModal('checklistModal')" data-i18n="cl_btn">立即開啟 8 點自檢清單 →</button>
+              </div>
             </div>
           </div>
         </div>
@@ -2184,6 +2462,107 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+        /* =========================================================================
+       PAYHIP 線上課程目錄設定區（日後新增熱門單課，只需複製下方其中一組 {} 貼上即可）
+       說明：目前採用「常青課程系列」架構，連結直通您的 Payhip 總店，即使您在 Payhip
+       不斷上架新課，網頁亦無需頻繁修改；如想單獨突出某門新課，直接填入單課連結即可。
+       ========================================================================= */
+    const COURSE_CATALOG = [
+      {
+        num: '01',
+        cat: 'inspection',
+        url: 'https://payhip.com/b/AoKMz',
+        tc: { name: 'Handling SFC Inspection（巡查應對旗艦課）', tag: '巡查應對', desc: '從收到 SFC 巡查通知首日起的 14 日準備流程、RO/MIC 面談策略至 Findings 整改回覆。' },
+        sc: { name: 'Handling SFC Inspection（巡查应对旗舰课）', tag: '巡查应对', desc: '从收到 SFC 巡查通知首日起的 14 日准备流程、RO/MIC 面谈策略至 Findings 整改回复。' },
+        en: { name: 'Handling SFC Inspection (Flagship Course)', tag: 'SFC Inspection', desc: 'Step-by-step playbook from initial inspection notice and DRL curation to RO/MIC interviews and remediation.' }
+      },
+      {
+        num: '02',
+        cat: 'sales',
+        url: 'https://payhip.com/ECANETComplianceService',
+        tc: { name: '銷售合規、PDD 與合適性評估實務系列', tag: '銷售合規', desc: '涵蓋複雜產品盡職審查 (PDD)、客戶風險剖析、專業投資者 (PI) 驗證與營銷推廣材料審閱。' },
+        sc: { name: '销售合规、PDD 与合适性评估实务系列', tag: '销售合规', desc: '涵盖复杂产品尽职审查 (PDD)、客户风险剖析、专业投资者 (PI) 验证与营销推广材料审阅。' },
+        en: { name: 'Sales Compliance, PDD & Suitability Series', tag: 'Sales Compliance', desc: 'Practical modules on complex product due diligence (PDD), suitability rationales, PI onboarding, and marketing review.' }
+      },
+      {
+        num: '03',
+        cat: 'fund',
+        url: 'https://payhip.com/ECANETComplianceService',
+        tc: { name: '第 9 類基金管理合規與 FMCC 專題系列', tag: '基金管理', desc: '深入拆解《基金經理操守準則》(FMCC)、交易分配公平性、估值獨立性及利益衝突管治。' },
+        sc: { name: '第 9 类基金管理合规与 FMCC 专题系列', tag: '基金管理', desc: '深入拆解《基金经理操守准则》(FMCC)、交易分配公平性、估值独立性及利益冲突管治。' },
+        en: { name: 'Type 9 Fund Management & FMCC Series', tag: 'Fund Management', desc: 'Deep-dive modules on FMCC implementation, trade allocation fairness, valuation governance, and conflicts controls.' }
+      },
+      {
+        num: '04',
+        cat: 'licensing',
+        url: 'https://payhip.com/ECANETComplianceService',
+        tc: { name: '證監會牌照申請與 RO / MIC 管治系列', tag: '牌照申請', desc: '涵蓋第 1/4/6/9 類牌照申請策略、商業計劃與合規手冊要點、MIC 架構及監管查詢回覆。' },
+        sc: { name: '证监会牌照申请与 RO / MIC 管治系列', tag: '牌照申请', desc: '涵盖第 1/4/6/9 类牌照申请策略、商业计划与合规手册要点、MIC 架构及监管查询回复。' },
+        en: { name: 'SFC Licensing & RO / MIC Governance Series', tag: 'Licensing', desc: 'Roadmaps for Types 1, 4, 6 & 9 applications, business plans, MIC accountability, and handling SFC requisitions.' }
+      },
+      {
+        num: '05',
+        cat: 'licensing',
+        url: 'https://payhip.com/ECANETComplianceService',
+        tc: { name: '反洗錢 (AML/CFT)、IRA 與執法案例更新系列', tag: 'AML / 持續更新', desc: '緊貼香港證監會最新通函與紀律處分案例，涵蓋機構洗錢風險評估 (IRA) 及高風險客戶 EDD。' },
+        sc: { name: '反洗钱 (AML/CFT)、IRA 与执法案例更新系列', tag: 'AML / 持续更新', desc: '紧贴香港证监会最新通函与纪律处分案例，涵盖机构洗钱风险评估 (IRA) 及高风险客户 EDD。' },
+        en: { name: 'AML/CFT, IRA & Enforcement Updates Series', tag: 'AML / Ongoing', desc: 'Up-to-date guidance on SFC circulars, disciplinary lessons, Institutional Risk Assessments (IRA), and EDD.' }
+      }
+    ];
+
+    let activeCourseCat = 'all';
+
+    function renderCourseCatalog() {
+      const container = document.getElementById('courseCatalogList');
+      if (!container) return;
+      const dict = I18N[currentLang];
+      const items = activeCourseCat === 'all'
+        ? COURSE_CATALOG
+        : COURSE_CATALOG.filter(c => c.cat === activeCourseCat);
+
+      container.innerHTML = items.map(item => {
+        const t = item[currentLang] || item.tc;
+        return `
+          <a class="catalog-row" href="${item.url}" target="_blank" rel="noopener noreferrer">
+            <span class="cat-num">${item.num}</span>
+            <div>
+              <div class="cat-info-top">
+                <strong class="cat-name">${t.name}</strong>
+                <span class="cat-tag">${t.tag}</span>
+              </div>
+              <div class="cat-desc">${t.desc}</div>
+            </div>
+            <span class="cat-go">${dict.cat_go_lbl}</span>
+          </a>
+        `;
+      }).join('');
+    }
+
+    function filterCourses(cat) {
+      activeCourseCat = cat;
+      document.querySelectorAll('.catalog-filters .filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+      });
+      renderCourseCatalog();
+    }
+
+    function sendInhouseToForm() {
+      const checked = [];
+      document.querySelectorAll('#inhouseTopics .inhouse-opt').forEach(opt => {
+        const box = opt.querySelector('.inh-box');
+        if (box && box.checked) {
+          checked.push('- ' + opt.querySelector('span').textContent.trim());
+        }
+      });
+      const dict = I18N[currentLang];
+      const sel = document.getElementById('cf_service');
+      if (sel) sel.value = 'Training';
+      const msgBox = document.getElementById('cf_message');
+      msgBox.value = dict.inh_prefill_head + (checked.length ? checked.join('\n') : '- ' + dict.inh_t1);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('cf_name').focus(), 450);
+    }
+
     const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
     const I18N = {
@@ -2296,16 +2675,11 @@
         reg2_v: '香港、開曼群島、英屬維爾京群島 (BVI)、新加坡、中國內地等 7 個主要金融及離岸司法管轄區',
         reg3_k: '核心覆蓋牌照',
         reg3_v: 'SFC 第 1 類（證券交易）、第 4 類（就證券提供意見）、第 6 類（機構融資）、第 9 類（資產管理）',
-        tr_eyebrow: '實戰培訓與免費自檢工具',
-        tr_heading: '把 18+ 年巡查實戰經驗，轉化為團隊的合規免疫力',
-        tr_desc: '無論您需要立即檢視機構的巡查準備度，抑或為 RO、MIC 及合規團隊提供系統化實戰培訓，均可由此起步。',
-        course_badge: '線上實戰課程 · PAYHIP',
         course_title: 'Handling SFC Inspection — 應對證監會巡查實戰指南',
         course_desc: '專為香港持牌法團負責人員 (RO)、核心職能主管 (MIC) 及合規人員設計，拆解證監會巡查的真實邏輯、高危雷區與高效應對框架。',
         syl_1: '巡查通知落實後首 14 日黃金準備流程與文件清單管理',
         syl_2: 'SFC 審查員常見提問拆解、RO/MIC 現場應答紅線與溝通技巧',
         syl_3: '常見合規缺失 (Findings) 案例復盤及撰寫具說服力的整改回覆',
-        course_host: '由 Payhip 安全託管・即時瀏覽全部課程',
         course_cta: '前往 Payhip 查看課程 ↗',
         cl_badge: '免費互動評估工具',
         cl_title: 'SFC 巡查前 8 點合規自檢清單',
@@ -2391,7 +2765,37 @@
         btn_fallback_mail: '以電郵發送',
         btn_fallback_wa: '以 WhatsApp 發送',
         cl_prefill_head: '【來自 8 點 SFC 巡查自檢清單】目前已完成 ',
-        cl_prefill_gaps: ' 項，希望與 Simon Chan 預約 15 分鐘保密覆核以下待補強領域：\n'
+        cl_prefill_gaps: ' 項，希望與 Simon Chan 預約 15 分鐘保密覆核以下待補強領域：\n',
+        tr_eyebrow: '實戰培訓・持續擴充課程庫',
+        tr_heading: '把 18+ 年監管實戰經驗，轉化為團隊的合規免疫力',
+        tr_desc: '我們的 Payhip 線上合規學院持續上架全新實戰課題，同時為香港持牌法團及基金提供量身定制的企業內訓與自檢工具。',
+        course_badge: '主打旗艦課程 · PAYHIP',
+        course_badge_sub: '最受 RO / MIC 歡迎',
+        course_host: 'Payhip 安全託管・購買後即時無限次觀看',
+        course_cta_flagship: '了解旗艦課程詳情 ↗',
+        cat_heading: '線上實戰課程系列目錄',
+        cat_live: '持續上新中',
+        cat_sub_note: '涵蓋多元合規主題・不定期新增課題',
+        flt_all: '全部系列',
+        flt_insp: '巡查應對',
+        flt_sales: '銷售合規',
+        flt_fund: '基金管理',
+        flt_lic: '牌照與 AML',
+        cat_foot_note: '課程數量持續增加中，請前往 Payhip 總店查看最新上架項目',
+        cat_foot_cta: '前往 Payhip 瀏覽全部課程 ↗',
+        cat_go_lbl: '前往課程庫 ↗',
+        inh_eyebrow: '企業定制內訓 · 機構包班',
+        inh_title: '為貴機構量身設計合規實戰工作坊',
+        inh_desc: '針對 RO、MIC、合規部及前線團隊，按貴司牌照類型與實際業務痛點提供線上或現場專題內訓。勾選感興趣的主題即可快速查詢：',
+        inh_t1: 'SFC 巡查應對與 RO/MIC 模擬訪談',
+        inh_t2: '銷售合規、複雜產品 PDD 與合適性評估',
+        inh_t3: '第 9 類基金管理合規與 FMCC 實務',
+        inh_t4: '反洗錢 (AML/CFT) 與機構風險評估 (IRA)',
+        inh_t5: '證監會最新監管執法案例與高級管理層責任',
+        inh_cpt: '可配合持牌法團年度持續專業培訓 (CPT) 主題安排',
+        inh_btn: '預約企業定制內訓方案 →',
+        inh_prefill_head: '【企業定制內訓查詢】希望與 Simon Chan 探討為本機構安排以下主題之合規內訓（請協助提供課程大綱與報價）：\n',
+        cl_desc_compact: '2 分鐘線上自查證監會最高頻抽查的 8 大防線，即時計算準備度評分，並可將缺口直接傳送給 Simon Chan 保密覆核。'
       },
       sc: {
         page_title: 'ECANET | 独立香港证监会 (SFC) 合规咨询 — 巡查应对・销售合规・基金管理・牌照申请',
@@ -2502,16 +2906,11 @@
         reg2_v: '香港、开曼群岛、英属维尔京群岛 (BVI)、新加坡、中国内地等 7 个主要金融及离岸司法管辖区',
         reg3_k: '核心覆盖牌照',
         reg3_v: 'SFC 第 1 类（证券交易）、第 4 类（就证券提供意见）、第 6 类（机构融资）、第 9 类（资产管理）',
-        tr_eyebrow: '实战培训与免费自检工具',
-        tr_heading: '把 18+ 年巡查实战经验，转化为团队的合规免疫力',
-        tr_desc: '无论您需要立即检视机构的巡查准备度，抑或为 RO、MIC 及合规团队提供系统化实战培训，均可由此起步。',
-        course_badge: '线上实战课程 · PAYHIP',
         course_title: 'Handling SFC Inspection — 应对证监会巡查实战指南',
         course_desc: '专为香港持牌法团负责人员 (RO)、核心职能主管 (MIC) 及合规人员设计，拆解证监会巡查的真实逻辑、高危雷区与高效应对框架。',
         syl_1: '巡查通知落实后首 14 日黄金准备流程与文件清单管理',
         syl_2: 'SFC 审查员常见提问拆解、RO/MIC 现场应答红线与沟通技巧',
         syl_3: '常见合规缺失 (Findings) 案例复盘及撰写具说服力的整改回复',
-        course_host: '由 Payhip 安全托管・即时浏览全部课程',
         course_cta: '前往 Payhip 查看课程 ↗',
         cl_badge: '免费互动评估工具',
         cl_title: 'SFC 巡查前 8 点合规自检清单',
@@ -2597,7 +2996,37 @@
         btn_fallback_mail: '以电邮发送',
         btn_fallback_wa: '以 WhatsApp 发送',
         cl_prefill_head: '【来自 8 点 SFC 巡查自检清单】目前已完成 ',
-        cl_prefill_gaps: ' 项，希望与 Simon Chan 预约 15 分钟保密复核以下待补强领域：\n'
+        cl_prefill_gaps: ' 项，希望与 Simon Chan 预约 15 分钟保密复核以下待补强领域：\n',
+        tr_eyebrow: '实战培训・持续扩充课程库',
+        tr_heading: '把 18+ 年监管实战经验，转化为团队的合规免疫力',
+        tr_desc: '我们的 Payhip 线上合规学院持续上架全新实战课题，同时为香港持牌法团及基金提供量身定制的企业内训与自检工具。',
+        course_badge: '主打旗舰课程 · PAYHIP',
+        course_badge_sub: '最受 RO / MIC 欢迎',
+        course_host: 'Payhip 安全托管・购买后即时无限次观看',
+        course_cta_flagship: '了解旗舰课程详情 ↗',
+        cat_heading: '线上实战课程系列目录',
+        cat_live: '持续上新中',
+        cat_sub_note: '涵盖多元合规主题・不定期新增课题',
+        flt_all: '全部系列',
+        flt_insp: '巡查应对',
+        flt_sales: '销售合规',
+        flt_fund: '基金管理',
+        flt_lic: '牌照与 AML',
+        cat_foot_note: '课程数量持续增加中，请前往 Payhip 总店查看最新上架项目',
+        cat_foot_cta: '前往 Payhip 浏览全部课程 ↗',
+        cat_go_lbl: '前往课程库 ↗',
+        inh_eyebrow: '企业定制内训 · 机构包班',
+        inh_title: '为贵机构量身设计合规实战工作坊',
+        inh_desc: '针对 RO、MIC、合规部及前线团队，按贵司牌照类型与实际业务痛点提供线上或现场专题内训。勾选感兴趣的主题即可快速查询：',
+        inh_t1: 'SFC 巡查应对与 RO/MIC 模拟访谈',
+        inh_t2: '销售合规、复杂产品 PDD 与合适性评估',
+        inh_t3: '第 9 类基金管理合规与 FMCC 实务',
+        inh_t4: '反洗钱 (AML/CFT) 与机构风险评估 (IRA)',
+        inh_t5: '证监会最新监管执法案例与高级管理层责任',
+        inh_cpt: '可配合持牌法团年度持续专业培训 (CPT) 主题安排',
+        inh_btn: '预约企业定制内训方案 →',
+        inh_prefill_head: '【企业定制内训查询】希望与 Simon Chan 探讨为本机构安排以下主题之合规内训（请协助提供课程大纲与报价）：\n',
+        cl_desc_compact: '2 分钟线上自查证监会最高频抽查的 8 大防线，即时计算准备度评分，并可将缺口直接传送给 Simon Chan 保密复核。'
       },
       en: {
         page_title: 'ECANET | Independent Hong Kong SFC Compliance Advisory — Inspections, Sales, Fund Management & Licensing',
@@ -2708,16 +3137,11 @@
         reg2_v: '7 major financial & offshore jurisdictions including Hong Kong, Cayman Islands, BVI, Singapore & Mainland China',
         reg3_k: 'Core SFC Licenses',
         reg3_v: 'Type 1 (Dealing in Securities), Type 4 (Advising on Securities), Type 6 (Corporate Finance), Type 9 (Asset Management)',
-        tr_eyebrow: 'Practical Training & Self-Assessment',
-        tr_heading: 'Turn 18+ Years of Inspection Experience Into Team Readiness',
-        tr_desc: 'Assess your current inspection posture in two minutes or equip your ROs, MICs, and compliance staff with field-tested SFC training.',
-        course_badge: 'ONLINE COURSE · PAYHIP',
         course_title: 'Handling SFC Inspection — Practical Playbook',
         course_desc: 'Built specifically for Hong Kong Responsible Officers (ROs), MICs, and compliance officers—demystifying how SFC examiners test controls and how to respond effectively.',
         syl_1: 'The critical first-14-day preparation workflow and DRL evidence management',
         syl_2: 'Deconstructing real SFC examiner questions, RO/MIC interview red lines & protocol',
         syl_3: 'Common inspection findings breakdown and drafting persuasive remediation replies',
-        course_host: 'Securely hosted on Payhip · Instant access',
         course_cta: 'Explore Courses on Payhip ↗',
         cl_badge: 'FREE INTERACTIVE TOOL',
         cl_title: '8-Point SFC Pre-Inspection Readiness Checklist',
@@ -2803,7 +3227,37 @@
         btn_fallback_mail: 'Send via Email',
         btn_fallback_wa: 'Send via WhatsApp',
         cl_prefill_head: '[From 8-Point SFC Inspection Checklist] Verified ',
-        cl_prefill_gaps: ' controls. Requesting a 15-minute confidential gap review with Simon Chan on:\n'
+        cl_prefill_gaps: ' controls. Requesting a 15-minute confidential gap review with Simon Chan on:\n',
+        tr_eyebrow: 'Practical Training · Expanding Course Library',
+        tr_heading: 'Turn 18+ Years of Regulatory Practice Into Team Readiness',
+        tr_desc: 'Our Payhip Compliance Academy continuously adds new practical modules, alongside bespoke in-house workshops for Hong Kong licensed corporations and funds.',
+        course_badge: 'FLAGSHIP COURSE · PAYHIP',
+        course_badge_sub: 'Top Choice for ROs & MICs',
+        course_host: 'Securely hosted on Payhip · Instant on-demand access',
+        course_cta_flagship: 'View Flagship Course ↗',
+        cat_heading: 'Online Course Series Directory',
+        cat_live: 'Continuously Updated',
+        cat_sub_note: 'Multi-track library · New modules added regularly',
+        flt_all: 'All Series',
+        flt_insp: 'SFC Inspections',
+        flt_sales: 'Sales Compliance',
+        flt_fund: 'Fund Management',
+        flt_lic: 'Licensing & AML',
+        cat_foot_note: 'New courses are added regularly — visit our Payhip store for the complete live catalog',
+        cat_foot_cta: 'Browse Full Payhip Catalog ↗',
+        cat_go_lbl: 'Explore on Payhip ↗',
+        inh_eyebrow: 'Corporate In-House Workshops',
+        inh_title: 'Tailored Compliance Training for Your Team',
+        inh_desc: 'Bespoke online or onsite sessions for ROs, MICs, compliance teams, and frontline staff aligned to your SFC licenses. Select topics below to inquire:',
+        inh_t1: 'SFC Inspection Readiness & RO/MIC Mock Drills',
+        inh_t2: 'Sales Compliance, Complex Product PDD & Suitability',
+        inh_t3: 'Type 9 Fund Management & FMCC in Practice',
+        inh_t4: 'AML/CFT Updates & Institutional Risk Assessment (IRA)',
+        inh_t5: 'Recent SFC Enforcement Cases & Senior Management Liability',
+        inh_cpt: 'Structured to align with annual SFC CPT training themes',
+        inh_btn: 'Request Custom Workshop Proposal →',
+        inh_prefill_head: '[In-House Training Inquiry] Interested in arranging a tailored compliance workshop with Simon Chan covering:\n',
+        cl_desc_compact: 'Run a 2-minute interactive check across the 8 highest-frequency SFC inspection areas and send any gaps directly to Simon Chan for a confidential review.'
       }
     };
 
@@ -2838,6 +3292,7 @@
       });
 
       updateChecklistScore();
+      renderCourseCatalog();
       try { localStorage.setItem('ecanet_lang', lang); } catch (e) {}
     }
 
@@ -3046,6 +3501,7 @@
 
     // Init year & saved language
     document.getElementById('year').textContent = new Date().getFullYear();
+    renderCourseCatalog();
     try {
       const saved = localStorage.getItem('ecanet_lang');
       if (saved && I18N[saved]) setLang(saved);
