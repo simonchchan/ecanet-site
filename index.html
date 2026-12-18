@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ECANET | 獨立金融合規諮詢 — SFC 巡查應對・銷售合規・基金管理・牌照申請</title>
-  <meta name="description" content="ECANET International Company Limited 由資深合規專家 Simon Chan (CFA, FRM, CPA, LLB) 親自主理，專注香港證監會 (SFC) 巡查應對、銷售合規、基金管理合規及第 1、4、9 類（涵蓋各類受規管活動）牌照申請，18+ 年實戰經驗，累計協助客戶節省逾 HK$50M+ 監管風險成本。" />
-  <meta name="keywords" content="SFC 巡查, 香港證監會合規, SFC 牌照申請, 第1類牌照, 第4類牌照, 第9類牌照, 銷售合規, 基金管理合規, FMCC, AML, ECANET, Simon Chan" />
+  <title>ECANET | 獨立香港金融合規諮詢 — SFC・保險經紀・TCSP・放債人牌照及巡查應對</title>
+  <meta name="description" content="ECANET International Company Limited 為獨立第三方合規顧問，由資深合規專家 Simon Chan (CFA, FRM, CPA, LLB) 親自主理，涵蓋香港證監會 (SFC) 巡查應對與 1/4/9 類牌照、保監局 (IA) 保險經紀牌照、TCSP 牌照及放債人牌照申請與持續合規，18+ 年機構實戰經驗。" />
+  <meta name="keywords" content="SFC 巡查, 香港證監會合規, SFC 牌照申請, 第1類牌照, 第4類牌照, 第9類牌照, 香港保險經紀牌照, TCSP 牌照, 香港放債人牌照, 銷售合規, 基金管理合規, FMCC, AML, ECANET, Simon Chan" />
   <link rel="canonical" href="https://ecanet.com.hk/" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ecanet.com.hk/" />
-  <meta property="og:title" content="ECANET | 香港金融監管獨立合規諮詢" />
-  <meta property="og:description" content="專注應對 SFC 巡查、銷售合規、基金管理合規及證監會牌照申請。18+ 年機構實戰經驗，零罰款往績。" />
+  <meta property="og:title" content="ECANET | 獨立香港金融監管合規顧問 — SFC / IA / TCSP / 放債人牌照" />
+  <meta property="og:description" content="涵蓋 SFC 巡查應對與 1/4/9 類牌照、保監局保險經紀牌照、TCSP 牌照及香港放債人牌照申請與持續合規。18+ 年實戰經驗，零罰款往績。" />
   <meta property="og:locale" content="zh_HK" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_HK" />
@@ -39,13 +39,16 @@
           "jobTitle": "Founder & Principal Compliance Advisor",
           "sameAs": "https://www.linkedin.com/in/simon-chan-cfa-cpa-llb-a5a05355/"
         },
-        "description": "Independent third-party regulatory compliance advisory for Hong Kong SFC-licensed corporations and funds, specializing in SFC inspection readiness and defence, sales compliance, fund management compliance, and SFC licensing applications.",
+        "description": "Independent third-party Hong Kong regulatory compliance consultancy serving SFC-licensed firms, insurance brokers (IA), TCSP licensees, and licensed money lenders, specializing in inspection readiness, sales & fund compliance, and Hong Kong regulatory licensing.",
         "areaServed": ["Hong Kong", "Cayman Islands", "Singapore", "BVI"],
         "serviceType": [
           "SFC Inspection Defence & Readiness",
           "Sales & Distribution Compliance",
           "Fund Management Compliance (FMCC)",
-          "SFC Licensing Applications"
+          "SFC Licensing Applications",
+          "Hong Kong Insurance Broker Company Licence (IA)",
+          "Hong Kong TCSP Licence & AML Compliance",
+          "Hong Kong Money Lender's Licence Advisory"
         ]
       },
       {
@@ -214,6 +217,220 @@
     }
     .nav-link:hover { color: var(--ink-primary); }
     .nav-link:hover::after { width: 100%; }
+
+    /* Nav License Dropdown */
+    .nav-dropdown {
+      position: relative;
+    }
+    .nav-drop-btn {
+      background: none;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      letter-spacing: 0.3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+    .nav-drop-btn:hover { color: var(--crimson); }
+    .nav-drop-btn svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.2s ease;
+    }
+    .nav-dropdown:hover .nav-drop-btn svg,
+    .nav-dropdown.open .nav-drop-btn svg { transform: rotate(180deg); }
+    .nav-drop-menu {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: -16px;
+      min-width: 280px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--crimson);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.11);
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(6px);
+      transition: all 0.18s ease;
+      z-index: 150;
+    }
+    .nav-dropdown::after {
+      content: '';
+      position: absolute;
+      left: -16px;
+      right: -16px;
+      top: 100%;
+      height: 14px;
+    }
+    .nav-dropdown:hover .nav-drop-menu,
+    .nav-dropdown.open .nav-drop-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .nav-drop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      font-size: 13.2px;
+      color: var(--ink-secondary);
+      border-left: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-drop-item:hover {
+      background: var(--bg-stone);
+      color: var(--ink-primary);
+      border-left-color: var(--crimson);
+    }
+    .nav-drop-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .nav-drop-item:hover .nav-drop-tag { color: var(--crimson); }
+    .mobile-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-top: 6px;
+      margin-bottom: -8px;
+    }
+
+    /* Multi-Licence Matrix Band (inside #specialties) */
+    .licence-matrix-wrap {
+      margin-top: 56px;
+      padding-top: 48px;
+      border-top: 1px solid var(--border-strong);
+    }
+    .licence-matrix-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .licence-matrix-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+    .licence-matrix-sub {
+      font-size: 14.2px;
+      color: var(--ink-secondary);
+      max-width: 680px;
+    }
+    .licence-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .licence-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--bg-obsidian);
+      padding: 24px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.22s ease;
+    }
+    .licence-card:hover {
+      border-color: var(--ink-primary);
+      border-top-color: var(--crimson);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+      transform: translateY(-2px);
+    }
+    .licence-card.featured-new {
+      background: var(--bg-stone);
+    }
+    .lc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .lc-reg {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--crimson);
+    }
+    .lc-pill {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-white);
+      padding: 2px 7px;
+    }
+    .lc-name {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+    .lc-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .lc-highlights {
+      list-style: none;
+      padding-top: 12px;
+      margin-bottom: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12.2px;
+      color: var(--ink-primary);
+    }
+    .lc-highlights li {
+      position: relative;
+      padding-left: 13px;
+    }
+    .lc-highlights li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+    .lc-cta {
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: color 0.18s ease;
+    }
+    .licence-card:hover .lc-cta { color: var(--crimson); }
 
     .header-actions {
       display: flex;
@@ -1628,7 +1845,7 @@
         gap: 36px;
       }
       .founder-aside { max-width: 420px; }
-      .extended-grid { grid-template-columns: repeat(2, 1fr); }
+      .extended-grid, .licence-grid { grid-template-columns: repeat(2, 1fr); }
       .case-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
@@ -1648,7 +1865,7 @@
       .catalog-row { grid-template-columns: 26px 1fr; }
       .cat-go { grid-column: 2; margin-top: 4px; }
       .form-row-2 { grid-template-columns: 1fr; }
-      .extended-grid { grid-template-columns: 1fr; }
+      .extended-grid, .licence-grid { grid-template-columns: 1fr; }
       .reg-row { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
@@ -1682,6 +1899,30 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Main Navigation">
+        <div class="nav-dropdown" id="licDropdown">
+          <button type="button" class="nav-drop-btn" onclick="document.getElementById('licDropdown').classList.toggle('open')">
+            <span data-i18n="nav_licenses">香港牌照服務</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-drop-menu">
+            <a href="#sp-04" class="nav-drop-item" onclick="document.getElementById('licDropdown').classList.remove('open')">
+              <span data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</span>
+              <span class="nav-drop-tag">SFC</span>
+            </a>
+            <a href="insurance-broker.html" class="nav-drop-item">
+              <span data-i18n="nav_lic_ia">IA 保險經紀公司牌照</span>
+              <span class="nav-drop-tag">IA</span>
+            </a>
+            <a href="tcsp-license.html" class="nav-drop-item">
+              <span data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</span>
+              <span class="nav-drop-tag">CR · TCSP</span>
+            </a>
+            <a href="money-lender.html" class="nav-drop-item">
+              <span data-i18n="nav_lic_ml">香港放債人牌照</span>
+              <span class="nav-drop-tag">MLO</span>
+            </a>
+          </div>
+        </div>
         <a href="#specialties" class="nav-link" data-i18n="nav_specialties">核心專長</a>
         <a href="#cases" class="nav-link" data-i18n="nav_cases">實戰往績</a>
         <a href="#founder" class="nav-link" data-i18n="nav_founder">創辦人</a>
@@ -1709,6 +1950,12 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-group-label" data-i18n="nav_licenses">香港牌照服務</div>
+    <a href="#sp-04" onclick="closeMobileMenu()" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="insurance-broker.html" onclick="closeMobileMenu()" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
+    <a href="tcsp-license.html" onclick="closeMobileMenu()" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
+    <a href="money-lender.html" onclick="closeMobileMenu()" data-i18n="nav_lic_ml">香港放債人牌照</a>
+    <div class="mobile-group-label" data-i18n="m_home_nav">主頁導覽</div>
     <a href="#specialties" onclick="closeMobileMenu()" data-i18n="nav_specialties">核心專長</a>
     <a href="#cases" onclick="closeMobileMenu()" data-i18n="nav_cases">實戰往績</a>
     <a href="#founder" onclick="closeMobileMenu()" data-i18n="nav_founder">創辦人</a>
@@ -1724,7 +1971,7 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-bar"></span>
-            <span data-i18n="hero_eyebrow">獨立合規顧問・服務香港 SFC 持牌法團及基金</span>
+            <span data-i18n="hero_eyebrow">獨立第三方合規顧問・涵蓋 SFC／IA／TCSP／放債人牌照</span>
           </div>
           <h1 class="hero-title" data-i18n="hero_title">當 SFC 巡查來臨前，確保您的合規防線滴水不漏。</h1>
           <p class="hero-lead" data-i18n="hero_lead">由具備 18+ 年機構實戰經驗的合規專家 Simon Chan 親自主理。專為香港資產管理公司、基金及持牌法團提供應對 SFC 巡查、銷售合規、基金管理合規及牌照申請的一對一獨立顧問服務。</p>
@@ -1810,6 +2057,7 @@
     </section>
 
     <!-- CORE COMPLIANCE SPECIALTIES -->
+    <div id="services" style="scroll-margin-top: var(--nav-h);"></div>
     <section class="section" id="specialties">
       <div class="container">
         <div class="sec-header reveal">
@@ -1895,6 +2143,75 @@
               <button type="button" class="sp-action-btn" onclick="preselectInquiry('licensing')" data-i18n="sp_inquire_4">諮詢牌照申請規劃 →</button>
             </div>
           </article>
+        </div>
+
+        <!-- Hong Kong Multi-Licence Gateway Matrix -->
+        <div class="licence-matrix-wrap reveal" id="licenses">
+          <div class="licence-matrix-head">
+            <div>
+              <div class="eyebrow" style="margin-bottom:10px;"><span class="eyebrow-bar"></span><span data-i18n="lm_eyebrow">香港多牌照實務專頁 · HONG KONG LICENCES</span></div>
+              <h3 class="licence-matrix-title" data-i18n="lm_title">除 SFC 之外，我們亦提供三大香港金融及商事牌照專項顧問</h3>
+              <p class="licence-matrix-sub" data-i18n="lm_sub">點擊進入各牌照詳情專頁，查閱 2026 年最新法定門檻、政府官費、申請時間線、避坑指引及 2 分鐘互動資格自檢。</p>
+            </div>
+          </div>
+
+          <div class="licence-grid">
+            <a href="#sp-04" class="licence-card">
+              <div class="lc-top">
+                <span class="lc-reg">SFC · Cap. 571</span>
+                <span class="lc-pill" data-i18n="lc_sfc_pill">旗艦核心</span>
+              </div>
+              <h4 class="lc-name" data-i18n="lc_sfc_t">證監會 SFC 牌照（1 / 4 / 9 類等）</h4>
+              <p class="lc-desc" data-i18n="lc_sfc_d">專精第 1、4、9 類受規管活動新申請、RO/MIC 架構、巡查應對與 FMCC／銷售合規。</p>
+              <ul class="lc-highlights">
+                <li data-i18n="lc_sfc_h1">300+ 宗證監會及跨區申請實戰</li>
+                <li data-i18n="lc_sfc_h2">商業計劃書、手冊與查詢回覆全主導</li>
+              </ul>
+              <span class="lc-cta" data-i18n="lc_sfc_cta">瀏覽上方專長詳情 ↑</span>
+            </a>
+
+            <a href="insurance-broker.html" class="licence-card featured-new">
+              <div class="lc-top">
+                <span class="lc-reg">IA · Cap. 41 &amp; 41L</span>
+                <span class="lc-pill" data-i18n="lc_detail_pill">獨立專頁</span>
+              </div>
+              <h4 class="lc-name" data-i18n="lc_ia_t">保險經紀公司牌照（保監局 IA）</h4>
+              <p class="lc-desc" data-i18n="lc_ia_d">覆蓋一般及長期業務發牌、RO 資歷預審、第 41L 章資本與 PII 保單合規及獲批後監管支援。</p>
+              <ul class="lc-highlights">
+                <li data-i18n="lc_ia_h1">實繳股本與淨資產各 ≥ HK$50 萬</li>
+                <li data-i18n="lc_ia_h2">PII 保額 ≥ HK$300 萬及自負額覆核</li>
+              </ul>
+              <span class="lc-cta" data-i18n="lc_go">進入保險經紀專頁 →</span>
+            </a>
+
+            <a href="tcsp-license.html" class="licence-card featured-new">
+              <div class="lc-top">
+                <span class="lc-reg">CR · Cap. 615</span>
+                <span class="lc-pill" data-i18n="lc_detail_pill">獨立專頁</span>
+              </div>
+              <h4 class="lc-name" data-i18n="lc_tcsp_t">TCSP 信託或公司服務牌照</h4>
+              <p class="lc-desc" data-i18n="lc_tcsp_d">為秘書公司、信託及商務中心提供新申請、60 日窗口續牌、AML/IRA 建制及註冊處實地抽查應對。</p>
+              <ul class="lc-highlights">
+                <li data-i18n="lc_tcsp_h1">3 年有效期・到期前最少 60 日續牌</li>
+                <li data-i18n="lc_tcsp_h2">度身 AML 手冊、IRA 及巡查模擬抽檢</li>
+              </ul>
+              <span class="lc-cta" data-i18n="lc_go_tcsp">進入 TCSP 牌照專頁 →</span>
+            </a>
+
+            <a href="money-lender.html" class="licence-card featured-new">
+              <div class="lc-top">
+                <span class="lc-reg">CR / HKPF / Court · Cap. 163</span>
+                <span class="lc-pill" data-i18n="lc_detail_pill">獨立專頁</span>
+              </div>
+              <h4 class="lc-name" data-i18n="lc_ml_t">香港放債人牌照（第 163 章）</h4>
+              <p class="lc-desc" data-i18n="lc_ml_d">全流程申請與年度續牌、商業物業與業主同意書預審、警務處審查及 2026 最新發牌條件整改。</p>
+              <ul class="lc-highlights">
+                <li data-i18n="lc_ml_h1">涵蓋 2026 年 8 月 DSR 上限及禁諮詢人新規</li>
+                <li data-i18n="lc_ml_h2">物業預審、董事出庭前輔導及 AML 建制</li>
+              </ul>
+              <span class="lc-cta" data-i18n="lc_go_ml">進入放債人牌照專頁 →</span>
+            </a>
+          </div>
         </div>
 
         <!-- Extended Support Strip (Low-profile, does not dilute specialist authority) -->
@@ -2020,7 +2337,7 @@
             <div class="regulator-matrix">
               <div class="reg-row">
                 <div class="reg-k" data-i18n="reg1_k">熟悉監管機構</div>
-                <div class="reg-v" data-i18n="reg1_v">香港證監會 (SFC) · 香港保監局 (IA) · 開曼金融管理局 (CIMA) · TCSP 信託及公司服務監管</div>
+                <div class="reg-v" data-i18n="reg1_v">香港證監會 (SFC) · 香港保監局 (IA) · 公司註冊處 TCSP 及放債人監管 · 開曼金融管理局 (CIMA)</div>
               </div>
               <div class="reg-row">
                 <div class="reg-k" data-i18n="reg2_k">覆蓋司法管轄區</div>
@@ -2250,6 +2567,12 @@
                     <option value="Sales Compliance" data-i18n="opt_sales">銷售合規 / PDD / 合適性覆核</option>
                     <option value="Fund Management Compliance" data-i18n="opt_fund">基金管理合規 / FMCC / AML</option>
                     <option value="SFC Licensing Application" data-i18n="opt_licensing">證監會牌照申請（專精第 1/4/9 類及其他牌照）</option>
+              <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
+              <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
+              <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
+                    <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
+                    <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
+                    <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
                     <option value="Corporate Support" data-i18n="opt_corp">合規客戶延伸支援（記賬 / FRR / 公司秘書 / 稅務）</option>
                     <option value="Training" data-i18n="opt_training">企業合規內訓 / 課程合作</option>
                   </select>
@@ -2294,14 +2617,15 @@
         </div>
         <div class="footer-links">
           <a href="#specialties" data-i18n="nav_specialties">核心專長</a>
-          <a href="#cases" data-i18n="nav_cases">實戰往績</a>
-          <a href="#founder" data-i18n="nav_founder">創辦人</a>
+          <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
+          <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
+          <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
           <a href="https://payhip.com/ECANETComplianceService" target="_blank" rel="noopener noreferrer">Payhip</a>
           <a href="https://www.linkedin.com/in/simon-chan-cfa-cpa-llb-a5a05355/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href="mailto:info@ecanet.com.hk">info@ecanet.com.hk</a>
         </div>
       </div>
-      <p class="footer-disc" data-i18n="footer_disc">免責聲明：本網站所載資訊僅供一般參考，並不構成法律意見、財務建議或法定審計意見。ECANET International Company Limited 為獨立第三方合規諮詢機構，與香港證監會 (SFC) 或任何監管當局並無隸屬、委任或背書關係；本公司專注提供合規諮詢及合規客戶企業支援服務（不提供法定審計服務），具體方案須按個別機構之實際情況獨立評估。</p>
+      <p class="footer-disc" data-i18n="footer_disc">免責聲明：本網站所載資訊僅供一般參考，並不構成法律意見、財務建議或法定審計意見。ECANET International Company Limited 為獨立第三方合規諮詢機構，與香港證監會 (SFC)、香港保險業監管局 (IA)、公司註冊處、香港警務處、牌照法庭或任何監管當局並無隸屬、委任或背書關係；本公司專注提供合規諮詢及合規客戶企業支援服務（不提供法定審計服務，亦不代表客戶出庭作法律陳詞；涉及法律意見或出庭代理將按需協同香港執業律師處理）。</p>
       <div class="footer-copy">© <span id="year"></span> ECANET International Company Limited. All rights reserved. | Hong Kong</div>
     </div>
   </footer>
@@ -2567,15 +2891,49 @@
 
     const I18N = {
       tc: {
-        page_title: 'ECANET | 獨立金融合規諮詢 — SFC 巡查應對・銷售合規・基金管理・牌照申請',
+        page_title: 'ECANET | 獨立香港金融合規諮詢 — SFC・保險經紀・TCSP・放債人牌照及巡查應對',
         brand_sub: '獨立合規諮詢',
+        nav_licenses: '香港牌照服務',
+        nav_lic_sfc: 'SFC 證監會牌照（1/4/9 類等）',
+        nav_lic_ia: 'IA 保險經紀公司牌照',
+        nav_lic_tcsp: 'TCSP 信託及公司服務牌照',
+        nav_lic_ml: '香港放債人牌照',
+        m_home_nav: '主頁導覽',
+        lm_eyebrow: '香港多牌照實務專頁 · HONG KONG LICENCES',
+        lm_title: '除 SFC 之外，我們亦提供三大香港金融及商事牌照專項顧問',
+        lm_sub: '點擊進入各牌照詳情專頁，查閱 2026 年最新法定門檻、政府官費、申請時間線、避坑指引及 2 分鐘互動資格自檢。',
+        lc_sfc_pill: '旗艦核心',
+        lc_detail_pill: '獨立專頁',
+        lc_sfc_t: '證監會 SFC 牌照（1 / 4 / 9 類等）',
+        lc_sfc_d: '專精第 1、4、9 類受規管活動新申請、RO/MIC 架構、巡查應對與 FMCC／銷售合規。',
+        lc_sfc_h1: '300+ 宗證監會及跨區申請實戰',
+        lc_sfc_h2: '商業計劃書、手冊與查詢回覆全主導',
+        lc_sfc_cta: '瀏覽上方專長詳情 ↑',
+        lc_ia_t: '保險經紀公司牌照（保監局 IA）',
+        lc_ia_d: '覆蓋一般及長期業務發牌、RO 資歷預審、第 41L 章資本與 PII 保單合規及獲批後監管支援。',
+        lc_ia_h1: '實繳股本與淨資產各 ≥ HK$50 萬',
+        lc_ia_h2: 'PII 保額 ≥ HK$300 萬及自負額覆核',
+        lc_go: '進入保險經紀專頁 →',
+        lc_tcsp_t: 'TCSP 信託或公司服務牌照',
+        lc_tcsp_d: '為秘書公司、信託及商務中心提供新申請、60 日窗口續牌、AML/IRA 建制及註冊處實地抽查應對。',
+        lc_tcsp_h1: '3 年有效期・到期前最少 60 日續牌',
+        lc_tcsp_h2: '度身 AML 手冊、IRA 及巡查模擬抽檢',
+        lc_go_tcsp: '進入 TCSP 牌照專頁 →',
+        lc_ml_t: '香港放債人牌照（第 163 章）',
+        lc_ml_d: '全流程申請與年度續牌、商業物業與業主同意書預審、警務處審查及 2026 最新發牌條件整改。',
+        lc_ml_h1: '涵蓋 2026 年 8 月 DSR 上限及禁諮詢人新規',
+        lc_ml_h2: '物業預審、董事出庭前輔導及 AML 建制',
+        lc_go_ml: '進入放債人牌照專頁 →',
+        opt_ia: '香港保險經紀公司牌照（保監局 IA）',
+        opt_tcsp: '香港 TCSP 信託或公司服務牌照（公司註冊處）',
+        opt_ml: '香港放債人牌照（申請／續牌／2026 新規）',
         nav_specialties: '核心專長',
         nav_cases: '實戰往績',
         nav_founder: '創辦人',
         nav_training: '培訓與清單',
         nav_contact: '聯絡我們',
         nav_cta: '預約 15 分鐘諮詢',
-        hero_eyebrow: '獨立合規顧問・服務香港 SFC 持牌法團及基金',
+        hero_eyebrow: '獨立第三方合規顧問・涵蓋 SFC／IA／TCSP／放債人牌照',
         hero_title: '當 SFC 巡查來臨前，確保您的合規防線滴水不漏。',
         hero_lead: '由具備 18+ 年機構實戰經驗的合規專家 Simon Chan 親自主理。專為香港資產管理公司、基金及持牌法團提供應對 SFC 巡查、銷售合規、基金管理合規及牌照申請的一對一獨立顧問服務。',
         hero_cta_primary: '預約 15 分鐘保密諮詢',
@@ -2670,7 +3028,7 @@
         f_p2: '結合特許金融分析師 (CFA)、金融風險管理師 (FRM)、註冊會計師 (CPA)、中國法學學士及 MIT 數據科學的多元背景，Simon Chan 擅長拆解複雜的 SFC 巡查質詢、銷售合規難題及基金管理架構設計，協助管理層以務實、高性價比的方式消除監管隱患。',
         f_p3: '不同於傳統大型機構「簽約後轉交初級顧問」的做法，ECANET 堅持每個關鍵審查、模擬訪談與監管回覆均由主理人親自把關，確保機構級專業品質。',
         reg1_k: '熟悉監管機構',
-        reg1_v: '香港證監會 (SFC) · 香港保監局 (IA) · 開曼金融管理局 (CIMA) · TCSP 信託及公司服務監管',
+        reg1_v: '香港證監會 (SFC) · 香港保監局 (IA) · 公司註冊處 TCSP 及放債人監管 · 開曼金融管理局 (CIMA)',
         reg2_k: '覆蓋司法管轄區',
         reg2_v: '香港、開曼群島、英屬維爾京群島 (BVI)、新加坡、中國內地等 7 個主要金融及離岸司法管轄區',
         reg3_k: '核心覆蓋牌照',
@@ -2723,7 +3081,7 @@
         f_ph_msg: '請簡述機構背景、關注的合規議題或期望時間表（例如：預計下月接受 SFC 常規巡查）...',
         f_submit: '發送保密諮詢',
         f_privacy: '所有諮詢內容及機構資料均嚴格保密，絕不向第三方披露。',
-        footer_disc: '免責聲明：本網站所載資訊僅供一般參考，並不構成法律意見、財務建議或法定審計意見。ECANET International Company Limited 為獨立第三方合規諮詢機構，與香港證監會 (SFC) 或任何監管當局並無隸屬、委任或背書關係；本公司專注提供合規諮詢及合規客戶企業支援服務（不提供法定審計服務），具體方案須按個別機構之實際情況獨立評估。',
+        footer_disc: '免責聲明：本網站所載資訊僅供一般參考，並不構成法律意見、財務建議或法定審計意見。ECANET International Company Limited 為獨立第三方合規諮詢機構，與香港證監會 (SFC)、香港保險業監管局 (IA)、公司註冊處、香港警務處、牌照法庭或任何監管當局並無隸屬、委任或背書關係；本公司專注提供合規諮詢及合規客戶企業支援服務（不提供法定審計服務，亦不代表客戶出庭作法律陳詞；涉及法律意見或出庭代理將按需協同香港執業律師處理）。',
         cl_modal_title: 'SFC 巡查前 8 點合規自檢清單',
         cl_score_lbl: '已完成防線檢視',
         cl_assess_init: '請勾選貴機構已完整落實並留存佐證的項目',
@@ -2798,15 +3156,49 @@
         cl_desc_compact: '2 分鐘線上自查證監會最高頻抽查的 8 大防線，即時計算準備度評分，並可將缺口直接傳送給 Simon Chan 保密覆核。'
       },
       sc: {
-        page_title: 'ECANET | 独立金融合规咨询 — SFC 巡查应对・销售合规・基金管理・牌照申请',
+        page_title: 'ECANET | 独立香港金融合规咨询 — SFC・保险经纪・TCSP・放债人牌照及巡查应对',
         brand_sub: '独立合规咨询',
+        nav_licenses: '香港牌照服务',
+        nav_lic_sfc: 'SFC 证监会牌照（1/4/9 类等）',
+        nav_lic_ia: 'IA 保险经纪公司牌照',
+        nav_lic_tcsp: 'TCSP 信托及公司服务牌照',
+        nav_lic_ml: '香港放债人牌照',
+        m_home_nav: '主页导览',
+        lm_eyebrow: '香港多牌照实务专页 · HONG KONG LICENCES',
+        lm_title: '除 SFC 之外，我们亦提供三大香港金融及商事牌照专项顾问',
+        lm_sub: '点击进入各牌照详情专页，查阅 2026 年最新法定门槛、政府官费、申请时间线、避坑指引及 2 分钟互动资格自检。',
+        lc_sfc_pill: '旗舰核心',
+        lc_detail_pill: '独立专页',
+        lc_sfc_t: '证监会 SFC 牌照（1 / 4 / 9 类等）',
+        lc_sfc_d: '专精第 1、4、9 类受规管活动新申请、RO/MIC 架构、巡查应对与 FMCC／销售合规。',
+        lc_sfc_h1: '300+ 宗证监会及跨区申请实战',
+        lc_sfc_h2: '商业计划书、手册与查询回复全主导',
+        lc_sfc_cta: '浏览上方专长详情 ↑',
+        lc_ia_t: '保险经纪公司牌照（保监局 IA）',
+        lc_ia_d: '覆盖一般及长期业务发牌、RO 资历预审、第 41L 章资本与 PII 保单合规及获批后监管支援。',
+        lc_ia_h1: '实缴股本与净资产各 ≥ HK$50 万',
+        lc_ia_h2: 'PII 保额 ≥ HK$300 万及自负额复核',
+        lc_go: '进入保险经纪专页 →',
+        lc_tcsp_t: 'TCSP 信托或公司服务牌照',
+        lc_tcsp_d: '为秘书公司、信托及商务中心提供新申请、60 日窗口续牌、AML/IRA 建制及注册处实地抽查应对。',
+        lc_tcsp_h1: '3 年有效期・到期前最少 60 日续牌',
+        lc_tcsp_h2: '量身 AML 手册、IRA 及巡查模拟抽检',
+        lc_go_tcsp: '进入 TCSP 牌照专页 →',
+        lc_ml_t: '香港放债人牌照（第 163 章）',
+        lc_ml_d: '全流程申请与年度续牌、商业物业与业主同意书预审、警务处审查及 2026 最新发牌条件整改。',
+        lc_ml_h1: '涵盖 2026 年 8 月 DSR 上限及禁咨询人新规',
+        lc_ml_h2: '物业预审、董事出庭前辅导及 AML 建制',
+        lc_go_ml: '进入放债人牌照专页 →',
+        opt_ia: '香港保险经纪公司牌照（保监局 IA）',
+        opt_tcsp: '香港 TCSP 信托或公司服务牌照（公司注册处）',
+        opt_ml: '香港放债人牌照（申请／续牌／2026 新规）',
         nav_specialties: '核心专长',
         nav_cases: '实战往绩',
         nav_founder: '创办人',
         nav_training: '培训与清单',
         nav_contact: '联络我们',
         nav_cta: '预约 15 分钟咨询',
-        hero_eyebrow: '独立合规顾问・服务香港 SFC 持牌法团及基金',
+        hero_eyebrow: '独立第三方合规顾问・涵盖 SFC／IA／TCSP／放债人牌照',
         hero_title: '当 SFC 巡查来临前，确保您的合规防线滴水不漏。',
         hero_lead: '由具备 18+ 年机构实战经验的合规专家 Simon Chan 亲自主理。专为香港资产管理公司、基金及持牌法团提供应对 SFC 巡查、销售合规、基金管理合规及牌照申请的一对一独立顾问服务。',
         hero_cta_primary: '预约 15 分钟保密咨询',
@@ -2901,7 +3293,7 @@
         f_p2: '结合特许金融分析师 (CFA)、金融风险管理师 (FRM)、注册会计师 (CPA)、中国法学学士及 MIT 数据科学的多元背景，Simon Chan 擅长拆解复杂的 SFC 巡查质询、销售合规难题及基金管理架构设计，协助管理层以务实、高性价比的方式消除监管隐患。',
         f_p3: '不同于传统大型机构「签约后转交初级顾问」的做法，ECANET 坚持每个关键审查、模拟访谈与监管回复均由主理人亲自把关，确保机构级专业品质。',
         reg1_k: '熟悉监管机构',
-        reg1_v: '香港证监会 (SFC) · 香港保监局 (IA) · 开曼金融管理局 (CIMA) · TCSP 信托及公司服务监管',
+        reg1_v: '香港证监会 (SFC) · 香港保监局 (IA) · 公司注册处 TCSP 及放债人监管 · 开曼金融管理局 (CIMA)',
         reg2_k: '覆盖司法管辖区',
         reg2_v: '香港、开曼群岛、英属维尔京群岛 (BVI)、新加坡、中国内地等 7 个主要金融及离岸司法管辖区',
         reg3_k: '核心覆盖牌照',
@@ -2954,7 +3346,7 @@
         f_ph_msg: '请简述机构背景、关注的合规议题或期望时间表（例如：预计下月接受 SFC 常规巡查）...',
         f_submit: '发送保密咨询',
         f_privacy: '所有咨询内容及机构资料均严格保密，绝不向第三方披露。',
-        footer_disc: '免责声明：本网站所载资讯仅供一般参考，并不构成法律意见、财务建议或法定审计意见。ECANET International Company Limited 为独立第三方合规咨询机构，与香港证监会 (SFC) 或任何监管当局并无隶属、委任或背书关系；本公司专注提供合规咨询及合规客户企业支援服务（不提供法定审计服务），具体方案须按个别机构之实际情况独立评估。',
+        footer_disc: '免责声明：本网站所载资讯仅供参考，并不构成法律意见、财务建议或法定审计意见。ECANET International Company Limited 为独立第三方合规咨询机构，与香港证监会 (SFC)、香港保险业监管局 (IA)、公司注册处、香港警务处、牌照法庭或任何监管当局并无隶属、委任或背书关系；本公司专注提供合规咨询及合规客户企业支援服务（不提供法定审计服务，亦不代表客户出庭作法律陈词；涉及法律意见或出庭代理将按需协同香港执业律师处理）。',
         cl_modal_title: 'SFC 巡查前 8 点合规自检清单',
         cl_score_lbl: '已完成防线检视',
         cl_assess_init: '请勾选贵机构已完整落实并留存佐证的项目',
@@ -3029,15 +3421,49 @@
         cl_desc_compact: '2 分钟线上自查证监会最高频抽查的 8 大防线，即时计算准备度评分，并可将缺口直接传送给 Simon Chan 保密复核。'
       },
       en: {
-        page_title: 'ECANET | Independent Compliance Advisory for HK Licensed Firms — SFC Inspections, Sales, Funds & Licensing',
+        page_title: 'ECANET | Independent HK Regulatory Compliance Advisory — SFC, IA, TCSP & Money Lenders',
         brand_sub: 'Compliance Advisory',
+        nav_licenses: 'HK Licences',
+        nav_lic_sfc: 'SFC Licences (Types 1/4/9 & More)',
+        nav_lic_ia: 'IA Insurance Broker Licence',
+        nav_lic_tcsp: 'TCSP Licence (CR)',
+        nav_lic_ml: "Money Lender's Licence",
+        m_home_nav: 'Homepage',
+        lm_eyebrow: 'MULTI-LICENCE PRACTICES · HONG KONG LICENCES',
+        lm_title: 'Dedicated Hong Kong Licensing Guides Beyond SFC',
+        lm_sub: 'Explore our standalone guides for 2026 statutory requirements, government fees, step-by-step timelines, practical pitfalls, and 2-minute interactive self-checks.',
+        lc_sfc_pill: 'Flagship',
+        lc_detail_pill: 'Full Guide',
+        lc_sfc_t: 'SFC Licences (Types 1, 4, 9 & More)',
+        lc_sfc_d: 'Specialist in Types 1, 4 & 9 licensing, RO/MIC structuring, SFC inspection defence, and FMCC / sales compliance.',
+        lc_sfc_h1: '300+ SFC & cross-border submissions',
+        lc_sfc_h2: 'Bespoke business plans, manuals & requisitions',
+        lc_sfc_cta: 'View Specialties Above ↑',
+        lc_ia_t: 'Insurance Broker Company Licence (IA)',
+        lc_ia_d: 'General & long-term broker licensing, RO vetting, Cap. 41L capital & PII policy review, and post-approval governance.',
+        lc_ia_h1: '≥ HK$500K paid-up capital & net assets',
+        lc_ia_h2: '≥ HK$3M PII cover & 50% deductible review',
+        lc_go: 'Open Insurance Broker Guide →',
+        lc_tcsp_t: 'TCSP Licence (Companies Registry)',
+        lc_tcsp_d: 'New applications, 60-day renewal management, bespoke AML/CFT & IRA buildout, and CR onsite inspection defence.',
+        lc_tcsp_h1: '3-year validity · ≥ 60-day renewal cutoff',
+        lc_tcsp_h2: 'Tailored AML manual, IRA & mock CR audits',
+        lc_go_tcsp: 'Open TCSP Licence Guide →',
+        lc_ml_t: "Money Lender's Licence (Cap. 163)",
+        lc_ml_d: 'Full-cycle applications & annual renewals, premises & landlord consent vetting, Police queries, and 2026 rules upgrades.',
+        lc_ml_h1: 'Covers Aug 2026 DSR caps & referee ban',
+        lc_ml_h2: 'Premises vetting, director prep & AML manuals',
+        lc_go_ml: "Open Money Lender Guide →",
+        opt_ia: 'Hong Kong Insurance Broker Company Licence (IA)',
+        opt_tcsp: 'Hong Kong TCSP Licence (Companies Registry)',
+        opt_ml: "Hong Kong Money Lender's Licence (New / Renewal / 2026 Rules)",
         nav_specialties: 'Core Specialties',
         nav_cases: 'Track Record',
         nav_founder: 'Founder',
         nav_training: 'Training & Checklist',
         nav_contact: 'Contact',
         nav_cta: 'Book 15-Min Call',
-        hero_eyebrow: 'Independent Compliance Advisory · Serving HK SFC-Licensed Firms & Funds',
+        hero_eyebrow: 'Independent Third-Party Compliance Advisory · SFC / IA / TCSP / Money Lenders',
         hero_title: 'Before the SFC Inspects, Ensure Your Compliance Defense Is Air-Tight.',
         hero_lead: 'Led directly by Simon Chan (18+ years institutional regulatory experience). Boutique, conflict-free advisory for Hong Kong asset managers, funds, and licensed corporations across SFC inspection defence, sales compliance, fund management compliance, and SFC licensing.',
         hero_cta_primary: 'Book 15-Min Confidential Call',
@@ -3132,7 +3558,7 @@
         f_p2: 'Combining <strong>CFA, FRM, CPA, Chinese Law (LLB), and MIT Data Science</strong> credentials, Simon Chan bridges regulatory interpretation, risk management, and commercial execution—resolving complex SFC inspection challenges, sales compliance gaps, and fund governance issues.',
         f_p3: 'Unlike large consultancies that pitch senior partners and delegate delivery to junior associates, every mock interview, manual, and SFC submission at ECANET is executed directly by Simon Chan.',
         reg1_k: 'Regulators Covered',
-        reg1_v: 'Hong Kong SFC · Insurance Authority (IA) · Cayman Islands CIMA · TCSP Regime',
+        reg1_v: 'Hong Kong SFC · Insurance Authority (IA) · CR TCSP & Money Lenders (Cap. 163) · Cayman Islands CIMA',
         reg2_k: 'Jurisdictions',
         reg2_v: '7 major financial & offshore jurisdictions including Hong Kong, Cayman Islands, BVI, Singapore & Mainland China',
         reg3_k: 'Core SFC Licenses',
@@ -3185,7 +3611,7 @@
         f_ph_msg: 'Share a brief summary of your compliance priority or target timeline (e.g. upcoming SFC routine inspection)...',
         f_submit: 'Send Confidential Inquiry',
         f_privacy: 'All inquiries and firm details are held in strict confidence.',
-        footer_disc: 'Disclaimer: Information on this website is provided for general reference only and does not constitute legal, financial, or statutory audit advice. ECANET International Company Limited is an independent third-party compliance consultancy and is not affiliated with, appointed by, or endorsed by the Hong Kong SFC or any regulatory authority. We focus on regulatory compliance advisory and on-demand corporate support for compliance clients (statutory audit services are not provided).',
+        footer_disc: 'Disclaimer: Information on this website is provided for general reference only and does not constitute legal, financial, or statutory audit advice. ECANET International Company Limited is an independent third-party compliance consultancy and is not affiliated with, appointed by, or endorsed by the SFC, Insurance Authority (IA), Companies Registry, Hong Kong Police Force, Licensing Court, or any regulatory authority. We provide compliance advisory and on-demand corporate support for compliance clients (statutory audit services and legal advocacy in court are not provided; where legal advice or court representation is required, we coordinate with practising Hong Kong solicitors).',
         cl_modal_title: '8-Point SFC Pre-Inspection Readiness Checklist',
         cl_score_lbl: 'Controls Verified',
         cl_assess_init: 'Check each control that is fully implemented with audit-ready evidence',
@@ -3310,6 +3736,10 @@
     const mobileDrawer = document.getElementById('mobileDrawer');
     menuToggle.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
     function closeMobileMenu() { mobileDrawer.classList.remove('open'); }
+    document.addEventListener('click', (e) => {
+      const dd = document.getElementById('licDropdown');
+      if (dd && !dd.contains(e.target)) dd.classList.remove('open');
+    });
 
     // Reveal animations
     const observer = new IntersectionObserver((entries) => {
