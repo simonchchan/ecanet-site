@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="ECANET International Company Limited" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,10 +95,10 @@
 
     :root {
       --bg-white: #FFFFFF;
-      --bg-stone: #F7F6F3;
-      --bg-stone-alt: #EFECE6;
-      --bg-obsidian: #111315;
-      --bg-obsidian-2: #1A1D21;
+      --bg-stone: #F5F4F0;
+      --bg-stone-alt: #ECEAE3;
+      --bg-obsidian: #161616;
+      --bg-obsidian-2: #1F1F1F;
       --crimson: #E60000;
       --crimson-dark: #B80000;
       --crimson-soft: rgba(230, 0, 0, 0.06);
@@ -110,10 +110,19 @@
       --border: #E5E3DE;
       --border-strong: #CFCBC2;
       --border-dark: rgba(255, 255, 255, 0.14);
-      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', 'Noto Serif SC', Georgia, serif;
-      --font-sans: 'Inter', 'Noto Sans TC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-brand: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+      --font-serif: 'Noto Serif TC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       --max-w: 1180px;
       --header-h: 74px;
+    }
+    body[data-lang="sc"] {
+      --font-serif: 'Noto Serif SC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-lang="en"] {
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -123,6 +132,8 @@
       color: var(--ink-primary);
       background: var(--bg-white);
       line-height: 1.72;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -145,6 +156,7 @@
       height: var(--header-h);
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
+      border-top: 3px solid var(--crimson);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -171,7 +183,7 @@
       line-height: 1.08;
     }
     .brand-name {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 2.2px;
@@ -531,11 +543,13 @@
     }
     .glance-v {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink-primary);
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      letter-spacing: -0.1px;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: 6px;
     }
     .glance-note {
       font-size: 12.2px;
@@ -1256,7 +1270,7 @@
       margin-bottom: 24px;
     }
     .footer-brand {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -1383,7 +1397,7 @@
 
   </style>
 </head>
-<body>
+<body data-lang="tc">
 
   <!-- STICKY HEADER -->
   <header class="site-header">
@@ -1511,7 +1525,7 @@
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g2_k">牌照有效期與續牌期</div>
-          <div class="glance-v" data-i18n="g2_v">12 個月 · 提早 3 個月</div>
+          <div class="glance-v" data-i18n="g2_v">12 個月・提早 3 個月</div>
           <div class="glance-note" data-i18n="g2_n">每年均須續牌，續牌申請須於現有牌照屆滿前 3 個月內遞交</div>
         </div>
         <div class="glance-cell">
@@ -1521,7 +1535,7 @@
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g4_k">預計審批與法定息率上限</div>
-          <div class="glance-v" data-i18n="g4_v">約 3–4 個月 · 48% 上限</div>
+          <div class="glance-v" data-i18n="g4_v">3–4 個月・48% 上限</div>
           <div class="glance-note" data-i18n="g4_n">實際年利率 &gt;48% 屬刑事罪行，&gt;36% 推定為敲詐性（2022 年底生效）</div>
         </div>
       </div>
@@ -2165,13 +2179,13 @@
     "g1_v": "註冊處・警務處・法庭",
     "g1_n": "公司註冊處收表存冊、香港警務處審查調查、牌照法庭聆訊批發",
     "g2_k": "牌照有效期與續牌期",
-    "g2_v": "12 個月 · 提早 3 個月",
+    "g2_v": "12 個月・提早 3 個月",
     "g2_n": "每年均須續牌，續牌申請須於現有牌照屆滿前 3 個月內遞交",
     "g3_k": "政府官費標準",
     "g3_v": "HK$8,800 + $1,910",
     "g3_n": "註冊處申請／續牌費 $8,800 + 牌照法庭發牌費 $1,910（合共 $10,710）",
     "g4_k": "預計審批與法定息率上限",
-    "g4_v": "約 3–4 個月 · 48% 上限",
+    "g4_v": "3–4 個月・48% 上限",
     "g4_n": "實際年利率 >48% 屬刑事罪行，>36% 推定為敲詐性（2022 年底生效）",
     "req_eyebrow": "法定要求與 2026 最新監管新規 · STATUTORY REQUIREMENTS",
     "req_heading": "放債人牌照審查重點與 2026 年新規全覽",
@@ -2398,13 +2412,13 @@
     "g1_v": "注册处・警务处・法庭",
     "g1_n": "公司注册处收表存册、香港警务处审查调查、牌照法庭聆讯批发",
     "g2_k": "牌照有效期与续牌期",
-    "g2_v": "12 个月 · 提早 3 个月",
+    "g2_v": "12 个月・提早 3 个月",
     "g2_n": "每年均须续牌，续牌申请须于现有牌照届满前 3 个月内递交",
     "g3_k": "政府官费标准",
     "g3_v": "HK$8,800 + $1,910",
     "g3_n": "注册处申请／续牌费 $8,800 + 牌照法庭发牌费 $1,910（合共 $10,710）",
     "g4_k": "预计审批与法定息率上限",
-    "g4_v": "约 3–4 个月 · 48% 上限",
+    "g4_v": "3–4 个月・48% 上限",
     "g4_n": "实际年利率 >48% 属刑事罪行，>36% 推定为敲诈性（2022 年底生效）",
     "req_eyebrow": "法定要求与 2026 最新监管新规 · STATUTORY REQUIREMENTS",
     "req_heading": "放债人牌照审查重点与 2026 年新规全览",
@@ -2637,7 +2651,7 @@
     "g3_v": "HK$8,800 + $1,910",
     "g3_n": "HK$8,800 application/renewal (CR) + HK$1,910 grant/renewal (Licensing Court)",
     "g4_k": "Timeline & Statutory Rate Cap",
-    "g4_v": "~3–4 Months · 48% Cap",
+    "g4_v": "3–4 Months · 48% Cap",
     "g4_n": "Effective annual rate >48% is an offence; >36% is presumed extortionate",
     "req_eyebrow": "STATUTORY STANDARDS & 2026 REVISED CONDITIONS",
     "req_heading": "Core Vetting Pillars & August 2026 Regulatory Updates",
@@ -2776,6 +2790,7 @@
       currentLang = lang;
       try { localStorage.setItem('ecanet_lang', lang); } catch (e) {}
       const dict = I18N[lang];
+      document.body.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'sc' ? 'zh-Hans' : 'zh-Hant');
       document.title = dict.page_title;
 

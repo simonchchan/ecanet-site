@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="ECANET International Company Limited" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,10 +95,10 @@
 
     :root {
       --bg-white: #FFFFFF;
-      --bg-stone: #F7F6F3;
-      --bg-stone-alt: #EFECE6;
-      --bg-obsidian: #111315;
-      --bg-obsidian-2: #1A1D21;
+      --bg-stone: #F5F4F0;
+      --bg-stone-alt: #ECEAE3;
+      --bg-obsidian: #161616;
+      --bg-obsidian-2: #1F1F1F;
       --crimson: #E60000;
       --crimson-dark: #B80000;
       --crimson-soft: rgba(230, 0, 0, 0.06);
@@ -110,10 +110,19 @@
       --border: #E5E3DE;
       --border-strong: #CFCBC2;
       --border-dark: rgba(255, 255, 255, 0.14);
-      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', 'Noto Serif SC', Georgia, serif;
-      --font-sans: 'Inter', 'Noto Sans TC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-brand: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+      --font-serif: 'Noto Serif TC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       --max-w: 1180px;
       --header-h: 74px;
+    }
+    body[data-lang="sc"] {
+      --font-serif: 'Noto Serif SC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-lang="en"] {
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -123,6 +132,8 @@
       color: var(--ink-primary);
       background: var(--bg-white);
       line-height: 1.72;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -145,6 +156,7 @@
       height: var(--header-h);
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
+      border-top: 3px solid var(--crimson);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -171,7 +183,7 @@
       line-height: 1.08;
     }
     .brand-name {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 2.2px;
@@ -531,11 +543,13 @@
     }
     .glance-v {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink-primary);
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      letter-spacing: -0.1px;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: 6px;
     }
     .glance-note {
       font-size: 12.2px;
@@ -1256,7 +1270,7 @@
       margin-bottom: 24px;
     }
     .footer-brand {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -1383,7 +1397,7 @@
 
   </style>
 </head>
-<body>
+<body data-lang="tc">
 
   <!-- STICKY HEADER -->
   <header class="site-header">
@@ -1507,16 +1521,16 @@
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g1_k">發牌機構與法例</div>
           <div class="glance-v" data-i18n="g1_v">公司註冊處 (CR)</div>
-          <div class="glance-note" data-i18n="g1_n">《打擊洗錢條例》第 615 章 · 信託及公司服務提供者註冊辦事處</div>
+          <div class="glance-note" data-i18n="g1_n">第 615 章《打擊洗錢條例》・信託及公司服務提供者註冊辦事處</div>
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g2_k">牌照有效期與續牌紅線</div>
-          <div class="glance-v" data-i18n="g2_v">3 年 · 提早 ≥ 60 日</div>
+          <div class="glance-v" data-i18n="g2_v">3 年・提早最少 60 日</div>
           <div class="glance-note" data-i18n="g2_n">續牌須於屆滿前最少 60 日遞交，逾期須重新申請並於到期日停業</div>
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g3_k">政府官費標準</div>
-          <div class="glance-v" data-i18n="g3_v">HK$3,440 + $975/人</div>
+          <div class="glance-v" data-i18n="g3_v">HK$3,440 + $975 / 人</div>
           <div class="glance-note" data-i18n="g3_n">新申請 $3,440（續牌 $2,910）+ 每名適當人選審查費 $975（不獲退還）</div>
         </div>
         <div class="glance-cell">
@@ -2163,12 +2177,12 @@
     "hero_side_4": "擔任或安排他人擔任明示信託的受託人，或擔任名義股東（獲法定豁免機構除外）",
     "g1_k": "發牌機構與法例",
     "g1_v": "公司註冊處 (CR)",
-    "g1_n": "《打擊洗錢條例》第 615 章 · 信託及公司服務提供者註冊辦事處",
+    "g1_n": "第 615 章《打擊洗錢條例》・信託及公司服務提供者註冊辦事處",
     "g2_k": "牌照有效期與續牌紅線",
-    "g2_v": "3 年 · 提早 ≥ 60 日",
+    "g2_v": "3 年・提早最少 60 日",
     "g2_n": "續牌須於屆滿前最少 60 日遞交，逾期須重新申請並於到期日停業",
     "g3_k": "政府官費標準",
-    "g3_v": "HK$3,440 + $975/人",
+    "g3_v": "HK$3,440 + $975 / 人",
     "g3_n": "新申請 $3,440（續牌 $2,910）+ 每名適當人選審查費 $975（不獲退還）",
     "g4_k": "官方審批服務承諾",
     "g4_v": "約 2.5 個月",
@@ -2396,12 +2410,12 @@
     "hero_side_4": "担任或安排他人担任明示信托的受托人，或担任名义股东（获法定豁免机构除外）",
     "g1_k": "发牌机构与法例",
     "g1_v": "公司注册处 (CR)",
-    "g1_n": "《打击洗钱条例》第 615 章 · 信托及公司服务提供者注册办事处",
+    "g1_n": "第 615 章《打击洗钱条例》・信托及公司服务提供者注册办事处",
     "g2_k": "牌照有效期与续牌红线",
-    "g2_v": "3 年 · 提早 ≥ 60 日",
+    "g2_v": "3 年・提早最少 60 日",
     "g2_n": "续牌须于届满前最少 60 日递交，逾期须重新申请并于到期日停业",
     "g3_k": "政府官费标准",
-    "g3_v": "HK$3,440 + $975/人",
+    "g3_v": "HK$3,440 + $975 / 人",
     "g3_n": "新申请 $3,440（续牌 $2,910）+ 每名适当人选审查费 $975（不获退还）",
     "g4_k": "官方审批服务承诺",
     "g4_v": "约 2.5 个月",
@@ -2631,7 +2645,7 @@
     "g1_v": "Companies Registry (CR)",
     "g1_n": "AMLO (Cap. 615) · Registry for Trust and Company Service Providers",
     "g2_k": "Validity & Renewal Cutoff",
-    "g2_v": "3 Years · ≥ 60 Days Prior",
+    "g2_v": "3 Years · 60+ Days Prior",
     "g2_n": "Renewal must be filed ≥ 60 days before expiry; late filers must cease business and re-apply",
     "g3_k": "Government Fees",
     "g3_v": "HK$3,440 + $975 / Person",
@@ -2776,6 +2790,7 @@
       currentLang = lang;
       try { localStorage.setItem('ecanet_lang', lang); } catch (e) {}
       const dict = I18N[lang];
+      document.body.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'sc' ? 'zh-Hans' : 'zh-Hant');
       document.title = dict.page_title;
 

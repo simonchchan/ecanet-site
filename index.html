@@ -68,7 +68,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -88,19 +88,20 @@
       --crimson: #E60000;
       --crimson-hover: #BF0000;
       --crimson-soft: rgba(230, 0, 0, 0.06);
+      --font-brand: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
       --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', Georgia, serif;
+      --font-serif: 'Noto Serif TC', 'Noto Serif', Georgia, serif;
       --max-w: 1200px;
       --nav-h: 76px;
     }
 
     body[data-lang="sc"] {
       --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+      --font-serif: 'Noto Serif SC', 'Noto Serif', Georgia, serif;
     }
     body[data-lang="en"] {
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-serif: 'Noto Serif', Georgia, serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -111,6 +112,8 @@
       background-color: var(--bg-white);
       color: var(--ink-primary);
       line-height: 1.7;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -177,7 +180,7 @@
       line-height: 1.05;
     }
     .brand-name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-brand);
       font-weight: 700;
       font-size: 23px;
       letter-spacing: 3px;
@@ -666,7 +669,7 @@
       padding-left: 12px;
     }
     .focus-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: 22px;
       font-weight: 700;
       color: var(--crimson);
@@ -737,7 +740,7 @@
     .stat-item:first-child { padding-left: 0; }
     .stat-item:last-child { border-right: none; padding-right: 0; }
     .stat-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: clamp(36px, 4vw, 50px);
       font-weight: 600;
       color: #FFFFFF;
@@ -821,7 +824,7 @@
       margin-bottom: 18px;
     }
     .sp-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: 36px;
       font-weight: 700;
       color: var(--ink-primary);
@@ -1041,7 +1044,7 @@
     .founder-photo-wrap.fallback .founder-monogram { display: flex; }
     .founder-photo-wrap.fallback img { display: none; }
     .monogram-letters {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-brand);
       font-size: 64px;
       font-weight: 700;
       letter-spacing: 6px;
@@ -1296,7 +1299,7 @@
       padding-left: 14px;
     }
     .cat-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: 20px;
       font-weight: 700;
       color: var(--crimson);
@@ -1466,7 +1469,7 @@
       padding-top: 22px;
     }
     .commit-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: 24px;
       font-weight: 700;
       color: var(--crimson);
@@ -1737,7 +1740,7 @@
       flex-wrap: wrap;
     }
     .cl-score-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums;
       font-size: 28px;
       font-weight: 700;
       color: var(--ink-primary);
@@ -2178,8 +2181,8 @@
               <h4 class="lc-name" data-i18n="lc_ia_t">保險經紀公司牌照（保監局 IA）</h4>
               <p class="lc-desc" data-i18n="lc_ia_d">覆蓋一般及長期業務發牌、RO 資歷預審、第 41L 章資本與 PII 保單合規及獲批後監管支援。</p>
               <ul class="lc-highlights">
-                <li data-i18n="lc_ia_h1">實繳股本與淨資產各 ≥ HK$50 萬</li>
-                <li data-i18n="lc_ia_h2">PII 保額 ≥ HK$300 萬及自負額覆核</li>
+                <li data-i18n="lc_ia_h1">實繳股本與淨資產各不少於 HK$50 萬</li>
+                <li data-i18n="lc_ia_h2">PII 保額最少 HK$300 萬及自負額覆核</li>
               </ul>
               <span class="lc-cta" data-i18n="lc_go">進入保險經紀專頁 →</span>
             </a>
@@ -2567,9 +2570,6 @@
                     <option value="Sales Compliance" data-i18n="opt_sales">銷售合規 / PDD / 合適性覆核</option>
                     <option value="Fund Management Compliance" data-i18n="opt_fund">基金管理合規 / FMCC / AML</option>
                     <option value="SFC Licensing Application" data-i18n="opt_licensing">證監會牌照申請（專精第 1/4/9 類及其他牌照）</option>
-              <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
-              <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
-              <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
                     <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
                     <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
                     <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
@@ -2749,6 +2749,9 @@
               <option value="Sales Compliance" data-i18n="opt_sales">銷售合規 / PDD / 合適性覆核</option>
               <option value="Fund Management Compliance" data-i18n="opt_fund">基金管理合規 / FMCC / AML</option>
               <option value="SFC Licensing Application" data-i18n="opt_licensing">證監會牌照申請（專精第 1/4/9 類及其他牌照）</option>
+              <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
+              <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
+              <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
               <option value="Corporate Support" data-i18n="opt_corp">合規客戶延伸支援（記賬 / FRR / 公司秘書 / 稅務）</option>
               <option value="Training" data-i18n="opt_training">企業合規內訓 / 課程合作</option>
             </select>
@@ -2911,8 +2914,8 @@
         lc_sfc_cta: '瀏覽上方專長詳情 ↑',
         lc_ia_t: '保險經紀公司牌照（保監局 IA）',
         lc_ia_d: '覆蓋一般及長期業務發牌、RO 資歷預審、第 41L 章資本與 PII 保單合規及獲批後監管支援。',
-        lc_ia_h1: '實繳股本與淨資產各 ≥ HK$50 萬',
-        lc_ia_h2: 'PII 保額 ≥ HK$300 萬及自負額覆核',
+        lc_ia_h1: '實繳股本與淨資產各不少於 HK$50 萬',
+        lc_ia_h2: 'PII 保額最少 HK$300 萬及自負額覆核',
         lc_go: '進入保險經紀專頁 →',
         lc_tcsp_t: 'TCSP 信託或公司服務牌照',
         lc_tcsp_d: '為秘書公司、信託及商務中心提供新申請、60 日窗口續牌、AML/IRA 建制及註冊處實地抽查應對。',
@@ -3176,8 +3179,8 @@
         lc_sfc_cta: '浏览上方专长详情 ↑',
         lc_ia_t: '保险经纪公司牌照（保监局 IA）',
         lc_ia_d: '覆盖一般及长期业务发牌、RO 资历预审、第 41L 章资本与 PII 保单合规及获批后监管支援。',
-        lc_ia_h1: '实缴股本与净资产各 ≥ HK$50 万',
-        lc_ia_h2: 'PII 保额 ≥ HK$300 万及自负额复核',
+        lc_ia_h1: '实缴股本与净资产各不少于 HK$50 万',
+        lc_ia_h2: 'PII 保额最少 HK$300 万及自负额复核',
         lc_go: '进入保险经纪专页 →',
         lc_tcsp_t: 'TCSP 信托或公司服务牌照',
         lc_tcsp_d: '为秘书公司、信托及商务中心提供新申请、60 日窗口续牌、AML/IRA 建制及注册处实地抽查应对。',

@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="ECANET International Company Limited" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -95,10 +95,10 @@
 
     :root {
       --bg-white: #FFFFFF;
-      --bg-stone: #F7F6F3;
-      --bg-stone-alt: #EFECE6;
-      --bg-obsidian: #111315;
-      --bg-obsidian-2: #1A1D21;
+      --bg-stone: #F5F4F0;
+      --bg-stone-alt: #ECEAE3;
+      --bg-obsidian: #161616;
+      --bg-obsidian-2: #1F1F1F;
       --crimson: #E60000;
       --crimson-dark: #B80000;
       --crimson-soft: rgba(230, 0, 0, 0.06);
@@ -110,10 +110,19 @@
       --border: #E5E3DE;
       --border-strong: #CFCBC2;
       --border-dark: rgba(255, 255, 255, 0.14);
-      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', 'Noto Serif SC', Georgia, serif;
-      --font-sans: 'Inter', 'Noto Sans TC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-brand: 'Cormorant Garamond', 'Noto Serif', Georgia, serif;
+      --font-serif: 'Noto Serif TC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       --max-w: 1180px;
       --header-h: 74px;
+    }
+    body[data-lang="sc"] {
+      --font-serif: 'Noto Serif SC', 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body[data-lang="en"] {
+      --font-serif: 'Noto Serif', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -123,6 +132,8 @@
       color: var(--ink-primary);
       background: var(--bg-white);
       line-height: 1.72;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-feature-settings: "lnum" 1, "tnum" 1;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
@@ -145,6 +156,7 @@
       height: var(--header-h);
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
+      border-top: 3px solid var(--crimson);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -171,7 +183,7 @@
       line-height: 1.08;
     }
     .brand-name {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 2.2px;
@@ -531,11 +543,13 @@
     }
     .glance-v {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 700;
       color: var(--ink-primary);
-      line-height: 1.25;
-      margin-bottom: 4px;
+      line-height: 1.35;
+      letter-spacing: -0.1px;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin-bottom: 6px;
     }
     .glance-note {
       font-size: 12.2px;
@@ -1256,7 +1270,7 @@
       margin-bottom: 24px;
     }
     .footer-brand {
-      font-family: var(--font-serif);
+      font-family: var(--font-brand);
       font-size: 24px;
       font-weight: 700;
       letter-spacing: 2px;
@@ -1383,7 +1397,7 @@
 
   </style>
 </head>
-<body>
+<body data-lang="tc">
 
   <!-- STICKY HEADER -->
   <header class="site-header">
@@ -1507,21 +1521,21 @@
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g1_k">監管機構與法例</div>
           <div class="glance-v" data-i18n="g1_v">香港保監局 (IA)</div>
-          <div class="glance-note" data-i18n="g1_n">《保險業條例》第 41 章（第 64ZA 條）及第 41L 章規則</div>
+          <div class="glance-note" data-i18n="g1_n">第 41 章《保險業條例》（第 64ZA 條）及第 41L 章規則</div>
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g2_k">股本及淨資產要求</div>
-          <div class="glance-v" data-i18n="g2_v">各 ≥ HK$50 萬</div>
+          <div class="glance-v" data-i18n="g2_v">各不少於 HK$50 萬</div>
           <div class="glance-note" data-i18n="g2_n">實繳股本與淨資產須時刻維持不少於 HK$500,000（剔除無形資產）</div>
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g3_k">專業彌償保險 (PII)</div>
-          <div class="glance-v" data-i18n="g3_v">≥ HK$300 萬</div>
+          <div class="glance-v" data-i18n="g3_v">最少 HK$300 萬</div>
           <div class="glance-note" data-i18n="g3_n">或前 12 個月經紀收入兩倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%</div>
         </div>
         <div class="glance-cell">
           <div class="glance-k" data-i18n="g4_k">牌照有效期與周期</div>
-          <div class="glance-v" data-i18n="g4_v">3 年 · 約 4–6 個月</div>
+          <div class="glance-v" data-i18n="g4_v">3 年・約 4–6 個月</div>
           <div class="glance-note" data-i18n="g4_n">審批視 RO 背景及商業模式複雜度而定；須定期續牌與呈交審計賬目</div>
         </div>
       </div>
@@ -1611,7 +1625,7 @@
               </tr>
               <tr>
                 <td data-i18n="tbl_r2_c1">專業彌償保險 (PII)</td>
-                <td data-i18n="tbl_r2_c2">≥ HK$300 萬或前 12 個月經紀收入 2 倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%</td>
+                <td data-i18n="tbl_r2_c2">最少 HK$300 萬或前 12 個月經紀收入 2 倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%</td>
                 <td data-i18n="tbl_r2_c3">每年續保 PII 前須按最新經紀收入及淨資產重算限額與自負額，避免條款技術性違規。</td>
               </tr>
               <tr>
@@ -2163,15 +2177,15 @@
     "hero_side_4": "已持牌保險經紀公司：需優化第 41L 章合規、RO 變更或應對保監局審查",
     "g1_k": "監管機構與法例",
     "g1_v": "香港保監局 (IA)",
-    "g1_n": "《保險業條例》第 41 章（第 64ZA 條）及第 41L 章規則",
+    "g1_n": "第 41 章《保險業條例》（第 64ZA 條）及第 41L 章規則",
     "g2_k": "股本及淨資產要求",
-    "g2_v": "各 ≥ HK$50 萬",
+    "g2_v": "各不少於 HK$50 萬",
     "g2_n": "實繳股本與淨資產須時刻維持不少於 HK$500,000（剔除無形資產）",
     "g3_k": "專業彌償保險 (PII)",
-    "g3_v": "≥ HK$300 萬",
+    "g3_v": "最少 HK$300 萬",
     "g3_n": "或前 12 個月經紀收入兩倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%",
     "g4_k": "牌照有效期與周期",
-    "g4_v": "3 年 · 約 4–6 個月",
+    "g4_v": "3 年・約 4–6 個月",
     "g4_n": "審批視 RO 背景及商業模式複雜度而定；須定期續牌與呈交審計賬目",
     "req_eyebrow": "法定門檻與最新新規 · STATUTORY REQUIREMENTS",
     "req_heading": "保險經紀公司發牌五大法定支柱",
@@ -2208,7 +2222,7 @@
     "tbl_r1_c2": "兩項均須時刻維持不少於 HK$500,000（淨資產不計無形資產）",
     "tbl_r1_c3": "申請前須規劃充足營運資金緩衝，避免營運初期開支令淨資產跌破 HK$50 萬紅線。",
     "tbl_r2_c1": "專業彌償保險 (PII)",
-    "tbl_r2_c2": "≥ HK$300 萬或前 12 個月經紀收入 2 倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%",
+    "tbl_r2_c2": "最少 HK$300 萬或前 12 個月經紀收入 2 倍（上限 $7,500 萬）；自負額 ≤ 淨資產 50%",
     "tbl_r2_c3": "每年續保 PII 前須按最新經紀收入及淨資產重算限額與自負額，避免條款技術性違規。",
     "tbl_r3_c1": "獨立客戶賬戶",
     "tbl_r3_c2": "名稱含「Client」之銀行專戶、書面通知銀行並留檔、按月對賬",
@@ -2396,15 +2410,15 @@
     "hero_side_4": "已持牌保险经纪公司：需优化第 41L 章合规、RO 变更或应对保监局审查",
     "g1_k": "监管机构与法例",
     "g1_v": "香港保监局 (IA)",
-    "g1_n": "《保险业条例》第 41 章（第 64ZA 条）及第 41L 章规则",
+    "g1_n": "第 41 章《保险业条例》（第 64ZA 条）及第 41L 章规则",
     "g2_k": "股本及净资产要求",
-    "g2_v": "各 ≥ HK$50 万",
+    "g2_v": "各不少于 HK$50 万",
     "g2_n": "实缴股本与净资产须时刻维持不少于 HK$500,000（剔除无形资产）",
     "g3_k": "专业弥偿保险 (PII)",
-    "g3_v": "≥ HK$300 万",
+    "g3_v": "最少 HK$300 万",
     "g3_n": "或前 12 个月经纪收入两倍（上限 $7,500 万）；自负额 ≤ 净资产 50%",
     "g4_k": "牌照有效期与周期",
-    "g4_v": "3 年 · 约 4–6 个月",
+    "g4_v": "3 年・约 4–6 个月",
     "g4_n": "审批视 RO 背景及商业模式复杂度而定；须定期续牌与呈交审计账目",
     "req_eyebrow": "法定门槛与最新新规 · STATUTORY REQUIREMENTS",
     "req_heading": "保险经纪公司发牌五大法定支柱",
@@ -2441,7 +2455,7 @@
     "tbl_r1_c2": "两项均须时刻维持不少于 HK$500,000（净资产不计无形资产）",
     "tbl_r1_c3": "申请前须规划充足营运资金缓冲，避免营运初期开支令净资产跌破 HK$50 万红线。",
     "tbl_r2_c1": "专业弥偿保险 (PII)",
-    "tbl_r2_c2": "≥ HK$300 万或前 12 个月经纪收入 2 倍（上限 $7,500 万）；自负额 ≤ 净资产 50%",
+    "tbl_r2_c2": "最少 HK$300 万或前 12 个月经纪收入 2 倍（上限 $7,500 万）；自负额 ≤ 净资产 50%",
     "tbl_r2_c3": "每年续保 PII 前须按最新经纪收入及净资产重算限额与自负额，避免条款技术性违规。",
     "tbl_r3_c1": "独立客户账户",
     "tbl_r3_c2": "名称含「Client」之银行专户、书面通知银行并留档、按月对账",
@@ -2631,13 +2645,13 @@
     "g1_v": "Insurance Authority (IA)",
     "g1_n": "Insurance Ordinance (Cap. 41, s. 64ZA) & Broker Rules (Cap. 41L)",
     "g2_k": "Capital & Net Assets",
-    "g2_v": "≥ HK$500,000 Each",
+    "g2_v": "Min. HK$500,000 Each",
     "g2_n": "Both paid-up share capital and net assets (excl. intangibles) maintained at all times",
     "g3_k": "PII Minimum Cover",
-    "g3_v": "≥ HK$3,000,000",
+    "g3_v": "Min. HK$3,000,000",
     "g3_n": "Or 2x prior 12-month brokerage income (capped at HK$75M); deductible ≤ 50% net assets",
     "g4_k": "Term & Typical Timeline",
-    "g4_v": "3 Years · ~4–6 Months",
+    "g4_v": "3 Years · 4–6 Months",
     "g4_n": "Depends on RO profile and lines of business; subject to renewal & annual audited filings",
     "req_eyebrow": "STATUTORY REQUIREMENTS & 2025–2026 UPDATES",
     "req_heading": "Core Statutory Pillars for IA Broker Licensing",
@@ -2658,7 +2672,7 @@
     "req2_t": "Capital, Net Assets & PII Policy",
     "req2_d": "Cap. 41L prescribes non-negotiable financial buffers, professional indemnity cover, and statutory reporting.",
     "req2_b1": "Maintain ≥ HK$500,000 paid-up share capital and ≥ HK$500,000 net assets (excluding intangible assets) continuously",
-    "req2_b2": "Maintain PII cover of ≥ HK$3,000,000 or 2x preceding 12-month brokerage income (capped at HK$75,000,000)",
+    "req2_b2": "Maintain PII cover of Min. HK$3,000,000 or 2x preceding 12-month brokerage income (capped at HK$75,000,000)",
     "req2_b3": "Ensure PII deductible does not exceed 50% of net assets and covers breaches of duty in regulated activities",
     "req2_b4": "Submit audited financial statements and auditor's compliance report to the IA within 6 months of FYE (s. 73(1))",
     "req3_t": "Client Monies, Books & Conduct Governance",
@@ -2776,6 +2790,7 @@
       currentLang = lang;
       try { localStorage.setItem('ecanet_lang', lang); } catch (e) {}
       const dict = I18N[lang];
+      document.body.setAttribute('data-lang', lang);
       document.documentElement.lang = lang === 'en' ? 'en' : (lang === 'sc' ? 'zh-Hans' : 'zh-Hant');
       document.title = dict.page_title;
 
@@ -2935,4 +2950,5 @@
     })();
   </script>
 </body>
+<!-- ECANET Insurance Broker Licence Page | Typography & Alignment Updated -->
 </html>
