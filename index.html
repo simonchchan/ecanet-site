@@ -46,6 +46,7 @@
           "Sales & Distribution Compliance",
           "Fund Management Compliance (FMCC)",
           "SFC Licensing Applications",
+          "Hong Kong OFC & LPF Fund Setup Advisory",
           "Hong Kong Insurance Broker Company Licence (IA)",
           "Hong Kong TCSP Licence & AML Compliance",
           "Hong Kong Money Lender's Licence Advisory"
@@ -339,11 +340,23 @@
       color: var(--ink-secondary);
       max-width: 680px;
     }
+    .licence-grid-top {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 20px;
+    }
     .licence-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 18px;
     }
+    .licence-card.flagship-pair {
+      border-top: 3px solid var(--crimson);
+      background: var(--bg-stone);
+      padding: 28px 26px 24px;
+    }
+    .licence-card.flagship-pair .lc-name { font-size: 23px; }
     .licence-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1848,7 +1861,7 @@
         gap: 36px;
       }
       .founder-aside { max-width: 420px; }
-      .extended-grid, .licence-grid { grid-template-columns: repeat(2, 1fr); }
+      .extended-grid, .licence-grid, .licence-grid-top { grid-template-columns: repeat(2, 1fr); }
       .case-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 900px) {
@@ -1868,7 +1881,7 @@
       .catalog-row { grid-template-columns: 26px 1fr; }
       .cat-go { grid-column: 2; margin-top: 4px; }
       .form-row-2 { grid-template-columns: 1fr; }
-      .extended-grid, .licence-grid { grid-template-columns: 1fr; }
+      .extended-grid, .licence-grid, .licence-grid-top { grid-template-columns: 1fr; }
       .reg-row { grid-template-columns: 1fr; gap: 4px; }
     }
   </style>
@@ -1904,13 +1917,17 @@
       <nav class="nav-desktop" aria-label="Main Navigation">
         <div class="nav-dropdown" id="licDropdown">
           <button type="button" class="nav-drop-btn" onclick="document.getElementById('licDropdown').classList.toggle('open')">
-            <span data-i18n="nav_licenses">香港牌照服務</span>
+            <span data-i18n="nav_licenses">香港牌照與基金</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="nav-drop-menu">
             <a href="#sp-04" class="nav-drop-item" onclick="document.getElementById('licDropdown').classList.remove('open')">
               <span data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</span>
               <span class="nav-drop-tag">SFC</span>
+            </a>
+            <a href="ofc-lpf-fund.html" class="nav-drop-item">
+              <span data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</span>
+              <span class="nav-drop-tag">OFC / LPF</span>
             </a>
             <a href="insurance-broker.html" class="nav-drop-item">
               <span data-i18n="nav_lic_ia">IA 保險經紀公司牌照</span>
@@ -1953,8 +1970,9 @@
 
   <!-- Mobile Drawer -->
   <div class="mobile-drawer" id="mobileDrawer">
-    <div class="mobile-group-label" data-i18n="nav_licenses">香港牌照服務</div>
+    <div class="mobile-group-label" data-i18n="nav_licenses">香港牌照與基金</div>
     <a href="#sp-04" onclick="closeMobileMenu()" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="ofc-lpf-fund.html" onclick="closeMobileMenu()" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
     <a href="insurance-broker.html" onclick="closeMobileMenu()" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
     <a href="tcsp-license.html" onclick="closeMobileMenu()" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
     <a href="money-lender.html" onclick="closeMobileMenu()" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -2153,13 +2171,13 @@
           <div class="licence-matrix-head">
             <div>
               <div class="eyebrow" style="margin-bottom:10px;"><span class="eyebrow-bar"></span><span data-i18n="lm_eyebrow">香港多牌照實務專頁 · HONG KONG LICENCES</span></div>
-              <h3 class="licence-matrix-title" data-i18n="lm_title">除 SFC 之外，我們亦提供三大香港金融及商事牌照專項顧問</h3>
+              <h3 class="licence-matrix-title" data-i18n="lm_title">香港在岸基金架構（OFC / LPF）與多牌照實務專頁</h3>
               <p class="licence-matrix-sub" data-i18n="lm_sub">點擊進入各牌照詳情專頁，查閱 2026 年最新法定門檻、政府官費、申請時間線、避坑指引及 2 分鐘互動資格自檢。</p>
             </div>
           </div>
 
-          <div class="licence-grid">
-            <a href="#sp-04" class="licence-card">
+          <div class="licence-grid-top">
+            <a href="#sp-04" class="licence-card flagship-pair">
               <div class="lc-top">
                 <span class="lc-reg">SFC · Cap. 571</span>
                 <span class="lc-pill" data-i18n="lc_sfc_pill">旗艦核心</span>
@@ -2173,6 +2191,22 @@
               <span class="lc-cta" data-i18n="lc_sfc_cta">瀏覽上方專長詳情 ↑</span>
             </a>
 
+            <a href="ofc-lpf-fund.html" class="licence-card flagship-pair">
+              <div class="lc-top">
+                <span class="lc-reg">SFC / CR · OFC &amp; LPF</span>
+                <span class="lc-pill" data-i18n="lc_fund_pill">9 號牌聯動專頁</span>
+              </div>
+              <h4 class="lc-name" data-i18n="lc_fund_t">香港 OFC &amp; LPF 基金設立與合規</h4>
+              <p class="lc-desc" data-i18n="lc_fund_d">全面對比開放式基金型公司 (OFC) 與有限合夥基金 (LPF) 之監管要求、適用策略、0% 統一基金免稅及第 9 類牌照聯動方案。</p>
+              <ul class="lc-highlights">
+                <li data-i18n="lc_fund_h1">OFC 70% 設立費資助（至 2027 年 5 月）與 LPF 4 工作天註冊</li>
+                <li data-i18n="lc_fund_h2">架構選型、SFC 註冊統籌、FMCC 手冊及 AML 負責人管治</li>
+              </ul>
+              <span class="lc-cta" data-i18n="lc_go_fund">進入 OFC &amp; LPF 基金專頁 →</span>
+            </a>
+          </div>
+
+          <div class="licence-grid">
             <a href="insurance-broker.html" class="licence-card featured-new">
               <div class="lc-top">
                 <span class="lc-reg">IA · Cap. 41 &amp; 41L</span>
@@ -2570,6 +2604,7 @@
                     <option value="Sales Compliance" data-i18n="opt_sales">銷售合規 / PDD / 合適性覆核</option>
                     <option value="Fund Management Compliance" data-i18n="opt_fund">基金管理合規 / FMCC / AML</option>
                     <option value="SFC Licensing Application" data-i18n="opt_licensing">證監會牌照申請（專精第 1/4/9 類及其他牌照）</option>
+                    <option value="Hong Kong OFC / LPF Fund Setup" data-i18n="opt_ofc_lpf">香港 OFC / LPF 基金設立與第 9 類聯動合規</option>
                     <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
                     <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
                     <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
@@ -2617,6 +2652,7 @@
         </div>
         <div class="footer-links">
           <a href="#specialties" data-i18n="nav_specialties">核心專長</a>
+          <a href="ofc-lpf-fund.html" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
           <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
           <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
           <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -2749,6 +2785,7 @@
               <option value="Sales Compliance" data-i18n="opt_sales">銷售合規 / PDD / 合適性覆核</option>
               <option value="Fund Management Compliance" data-i18n="opt_fund">基金管理合規 / FMCC / AML</option>
               <option value="SFC Licensing Application" data-i18n="opt_licensing">證監會牌照申請（專精第 1/4/9 類及其他牌照）</option>
+                    <option value="Hong Kong OFC / LPF Fund Setup" data-i18n="opt_ofc_lpf">香港 OFC / LPF 基金設立與第 9 類聯動合規</option>
               <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
               <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
               <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規）</option>
@@ -2896,14 +2933,22 @@
       tc: {
         page_title: 'ECANET | 獨立香港金融合規諮詢 — SFC・保險經紀・TCSP・放債人牌照及巡查應對',
         brand_sub: '獨立合規諮詢',
-        nav_licenses: '香港牌照服務',
+        nav_licenses: '香港牌照與基金',
         nav_lic_sfc: 'SFC 證監會牌照（1/4/9 類等）',
+        nav_lic_fund: '香港 OFC & LPF 基金設立',
+        lc_fund_pill: '9 號牌聯動專頁',
+        lc_fund_t: '香港 OFC & LPF 基金設立與合規',
+        lc_fund_d: '全面對比開放式基金型公司 (OFC) 與有限合夥基金 (LPF) 之監管要求、適用策略、0% 統一基金免稅及第 9 類牌照聯動方案。',
+        lc_fund_h1: 'OFC 70% 設立費資助（至 2027 年 5 月）與 LPF 4 工作天註冊',
+        lc_fund_h2: '架構選型、SFC 註冊統籌、FMCC 手冊及 AML 負責人管治',
+        lc_go_fund: '進入 OFC & LPF 基金專頁 →',
+        opt_ofc_lpf: '香港 OFC / LPF 基金設立與第 9 類聯動合規',
         nav_lic_ia: 'IA 保險經紀公司牌照',
         nav_lic_tcsp: 'TCSP 信託及公司服務牌照',
         nav_lic_ml: '香港放債人牌照',
         m_home_nav: '主頁導覽',
         lm_eyebrow: '香港多牌照實務專頁 · HONG KONG LICENCES',
-        lm_title: '除 SFC 之外，我們亦提供三大香港金融及商事牌照專項顧問',
+        lm_title: '香港在岸基金架構（OFC / LPF）與多牌照實務專頁',
         lm_sub: '點擊進入各牌照詳情專頁，查閱 2026 年最新法定門檻、政府官費、申請時間線、避坑指引及 2 分鐘互動資格自檢。',
         lc_sfc_pill: '旗艦核心',
         lc_detail_pill: '獨立專頁',
@@ -3161,14 +3206,22 @@
       sc: {
         page_title: 'ECANET | 独立香港金融合规咨询 — SFC・保险经纪・TCSP・放债人牌照及巡查应对',
         brand_sub: '独立合规咨询',
-        nav_licenses: '香港牌照服务',
+        nav_licenses: '香港牌照与基金',
         nav_lic_sfc: 'SFC 证监会牌照（1/4/9 类等）',
+        nav_lic_fund: '香港 OFC & LPF 基金设立',
+        lc_fund_pill: '9 号牌联动专页',
+        lc_fund_t: '香港 OFC & LPF 基金设立与合规',
+        lc_fund_d: '全面对比开放式基金型公司 (OFC) 与有限合伙基金 (LPF) 之监管要求、适用策略、0% 统一基金免税及第 9 类牌照联动方案。',
+        lc_fund_h1: 'OFC 70% 设立费资助（至 2027 年 5 月）与 LPF 4 工作日注册',
+        lc_fund_h2: '架构选型、SFC 注册统筹、FMCC 手册及 AML 负责人管治',
+        lc_go_fund: '进入 OFC & LPF 基金专页 →',
+        opt_ofc_lpf: '香港 OFC / LPF 基金设立与第 9 类联动合规',
         nav_lic_ia: 'IA 保险经纪公司牌照',
         nav_lic_tcsp: 'TCSP 信托及公司服务牌照',
         nav_lic_ml: '香港放债人牌照',
         m_home_nav: '主页导览',
         lm_eyebrow: '香港多牌照实务专页 · HONG KONG LICENCES',
-        lm_title: '除 SFC 之外，我们亦提供三大香港金融及商事牌照专项顾问',
+        lm_title: '香港在岸基金架构（OFC / LPF）与多牌照实务专页',
         lm_sub: '点击进入各牌照详情专页，查阅 2026 年最新法定门槛、政府官费、申请时间线、避坑指引及 2 分钟互动资格自检。',
         lc_sfc_pill: '旗舰核心',
         lc_detail_pill: '独立专页',
@@ -3426,14 +3479,22 @@
       en: {
         page_title: 'ECANET | Independent HK Regulatory Compliance Advisory — SFC, IA, TCSP & Money Lenders',
         brand_sub: 'Compliance Advisory',
-        nav_licenses: 'HK Licences',
+        nav_licenses: 'HK Licences & Funds',
         nav_lic_sfc: 'SFC Licences (Types 1/4/9 & More)',
+        nav_lic_fund: 'HK OFC & LPF Fund Setup',
+        lc_fund_pill: 'Type 9 Synergy',
+        lc_fund_t: 'Hong Kong OFC & LPF Fund Setup',
+        lc_fund_d: 'Side-by-side comparison of Open-ended Fund Companies (OFC) & Limited Partnership Funds (LPF), regulatory rules, 0% UFE tax & Type 9 alignment.',
+        lc_fund_h1: '70% OFC Grant (to May 2027) & 4-day LPF registration',
+        lc_fund_h2: 'Vehicle selection, SFC filing coordination, FMCC & AML governance',
+        lc_go_fund: 'Open OFC & LPF Fund Guide →',
+        opt_ofc_lpf: 'Hong Kong OFC / LPF Fund Setup & Type 9 Compliance',
         nav_lic_ia: 'IA Insurance Broker Licence',
         nav_lic_tcsp: 'TCSP Licence (CR)',
         nav_lic_ml: "Money Lender's Licence",
         m_home_nav: 'Homepage',
         lm_eyebrow: 'MULTI-LICENCE PRACTICES · HONG KONG LICENCES',
-        lm_title: 'Dedicated Hong Kong Licensing Guides Beyond SFC',
+        lm_title: 'Hong Kong Onshore Funds (OFC / LPF) & Multi-Licence Guides',
         lm_sub: 'Explore our standalone guides for 2026 statutory requirements, government fees, step-by-step timelines, practical pitfalls, and 2-minute interactive self-checks.',
         lc_sfc_pill: 'Flagship',
         lc_detail_pill: 'Full Guide',

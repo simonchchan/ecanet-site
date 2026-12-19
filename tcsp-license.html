@@ -1073,9 +1073,11 @@
     /* Cross-License Matrix Strip */
     .cross-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
     }
+    .cross-grid .cross-card { padding: 20px 18px; }
+    .cross-grid .cross-name { font-size: 17.5px; }
     .cross-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1420,13 +1422,17 @@
         <a href="index.html" class="nav-link" data-i18n="nav_home">返回主頁</a>
         <div class="nav-dropdown" id="licDropdown">
           <button type="button" class="nav-drop-btn" onclick="document.getElementById('licDropdown').classList.toggle('open')">
-            <span data-i18n="nav_licenses">香港牌照服務</span>
+            <span data-i18n="nav_licenses">香港牌照與基金</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="nav-drop-menu">
-            <a href="index.html#services" class="drop-item">
+            <a href="index.html#sp-04" class="drop-item">
               <span data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</span>
               <span class="drop-tag">SFC</span>
+            </a>
+            <a href="ofc-lpf-fund.html" class="drop-item">
+              <span data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</span>
+              <span class="drop-tag">OFC / LPF</span>
             </a>
             <a href="insurance-broker.html" class="drop-item">
               <span data-i18n="nav_lic_ia">IA 保險經紀公司牌照</span>
@@ -1465,8 +1471,9 @@
   <!-- MOBILE DRAWER -->
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="index.html" data-i18n="nav_home">返回主頁</a>
-    <div class="m-group-title" data-i18n="nav_licenses">香港牌照服務</div>
-    <a href="index.html#services" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <div class="m-group-title" data-i18n="nav_licenses">香港牌照與基金</div>
+    <a href="index.html#sp-04" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="ofc-lpf-fund.html" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
     <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
     <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
     <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -1925,10 +1932,16 @@
       </div>
 
       <div class="cross-grid">
-        <a href="index.html#services" class="cross-card">
+        <a href="index.html#sp-04" class="cross-card">
           <div class="cross-reg">SFC · Cap. 571</div>
           <div class="cross-name" data-i18n="cross_sfc_t">證監會 SFC 牌照（第 1、4、9 類等）</div>
           <div class="cross-desc" data-i18n="cross_sfc_d">專精第 1、4、9 類受規管活動牌照申請、RO/MIC 架構、巡查應對與持續合規。</div>
+          <span class="cross-link" data-i18n="cross_go">瀏覽詳情 →</span>
+        </a>
+        <a href="ofc-lpf-fund.html" class="cross-card">
+          <div class="cross-reg">SFC / CR · OFC &amp; LPF</div>
+          <div class="cross-name" data-i18n="cross_fund_t">香港 OFC &amp; LPF 基金設立</div>
+          <div class="cross-desc" data-i18n="cross_fund_d">OFC 與 LPF 架構選型、監管要求、第 9 類聯動、資助計劃及 FMCC／AML 建制。</div>
           <span class="cross-link" data-i18n="cross_go">瀏覽詳情 →</span>
         </a>
         <a href="insurance-broker.html" class="cross-card">
@@ -2025,6 +2038,7 @@
                   <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
                   <option value="TCSP Licence (CR)" selected data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
                   <option value="Money Lender Licence (Cap. 163)" data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規合規）</option>
+                  <option value="Hong Kong OFC / LPF Fund Setup" data-i18n="opt_fund">香港 OFC / LPF 基金設立與合規（含第 9 類聯動）</option>
                   <option value="SFC Licensing / Inspection" data-i18n="opt_sfc">證監會 SFC 牌照（1/4/9 類等）及巡查應對</option>
                   <option value="Ongoing Compliance / AML / CoSec & Accounting" data-i18n="opt_ongoing">持續合規／AML 制度／公司會計與公司秘書</option>
                 </select>
@@ -2056,7 +2070,8 @@
         </div>
         <div class="footer-nav">
           <a href="index.html" data-i18n="nav_home">返回主頁</a>
-          <a href="index.html#services" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+          <a href="index.html#sp-04" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="ofc-lpf-fund.html" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
           <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
           <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
           <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -2085,7 +2100,7 @@
   "tc": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "返回主頁",
-    "nav_licenses": "香港牌照服務",
+    "nav_licenses": "香港牌照與基金",
     "nav_lic_sfc": "SFC 證監會牌照（1/4/9 類等）",
     "nav_lic_ia": "IA 保險經紀公司牌照",
     "nav_lic_tcsp": "TCSP 信託及公司服務牌照",
@@ -2313,12 +2328,16 @@
     "faq4_q": "4. 如果忘記在到期前 60 日遞交續牌申請，有什麼補救方法？",
     "faq4_a": "60 日是法定硬性期限，逾期註冊處不會受理續牌表格（TCSP2）。唯一合法途徑是立即遞交一份全新申請（TCSP1 及全額官費），並在舊牌屆滿當日起暫停提供一切受規管 TCSP 服務，直至獲發新牌照為止。因此強烈建議提早 4–5 個月啟動續牌。",
     "faq5_q": "5. 已經收到公司註冊處的「實地巡查」或文件抽查通知，ECANET 可以緊急介入嗎？",
-    "faq5_a": "可以。我們可迅速為您進行巡查前緊急體檢，核查 AML 手冊、IRA、培訓紀錄及重點客戶 CDD/EDD 檔案缺口，協助起草清晰的整改計劃並指導 CO/MLRO 應對註冊處視察員提問。"
+    "faq5_a": "可以。我們可迅速為您進行巡查前緊急體檢，核查 AML 手冊、IRA、培訓紀錄及重點客戶 CDD/EDD 檔案缺口，協助起草清晰的整改計劃並指導 CO/MLRO 應對註冊處視察員提問。",
+    "nav_lic_fund": "香港 OFC & LPF 基金設立",
+    "cross_fund_t": "香港 OFC & LPF 基金設立",
+    "cross_fund_d": "OFC 與 LPF 架構選型、監管要求、第 9 類聯動、資助計劃及 FMCC／AML 建制。",
+    "opt_fund": "香港 OFC / LPF 基金設立與合規（含第 9 類聯動）"
   },
   "sc": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "返回主页",
-    "nav_licenses": "香港牌照服务",
+    "nav_licenses": "香港牌照与基金",
     "nav_lic_sfc": "SFC 证监会牌照（1/4/9 类等）",
     "nav_lic_ia": "IA 保险经纪公司牌照",
     "nav_lic_tcsp": "TCSP 信托及公司服务牌照",
@@ -2546,12 +2565,16 @@
     "faq4_q": "4. 如果忘记在到期前 60 日递交续牌申请，有什么补救方法？",
     "faq4_a": "60 日是法定硬性期限，逾期注册处不会受理续牌表格（TCSP2）。唯一合法途径是立即递交一份全新申请（TCSP1 及全额官费），并在旧牌届满当日起暂停提供一切受规管 TCSP 服务，直至获发新牌照为止。因此强烈建议提早 4–5 个月启动续牌。",
     "faq5_q": "5. 已经收到公司注册处的「实地巡查」或文件抽查通知，ECANET 可以紧急介入吗？",
-    "faq5_a": "可以。我们可迅速为您进行巡查前紧急体检，核查 AML 手册、IRA、培训纪录及重点客户 CDD/EDD 档案缺口，协助起草清晰的整改计划并指导 CO/MLRO 应对注册处视察员提问。"
+    "faq5_a": "可以。我们可迅速为您进行巡查前紧急体检，核查 AML 手册、IRA、培训纪录及重点客户 CDD/EDD 档案缺口，协助起草清晰的整改计划并指导 CO/MLRO 应对注册处视察员提问。",
+    "nav_lic_fund": "香港 OFC & LPF 基金设立",
+    "cross_fund_t": "香港 OFC & LPF 基金设立",
+    "cross_fund_d": "OFC 与 LPF 架构选型、监管要求、第 9 类联动、资助计划及 FMCC／AML 建制。",
+    "opt_fund": "香港 OFC / LPF 基金设立与合规（含第 9 类联动）"
   },
   "en": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "Home",
-    "nav_licenses": "HK Licences",
+    "nav_licenses": "HK Licences & Funds",
     "nav_lic_sfc": "SFC Licences (Types 1/4/9 & More)",
     "nav_lic_ia": "IA Insurance Broker Licence",
     "nav_lic_tcsp": "TCSP Licence (CR)",
@@ -2779,7 +2802,11 @@
     "faq4_q": "4. What if we missed the 60-day pre-expiry renewal deadline?",
     "faq4_a": "The 60-day cutoff is strictly enforced by statute — Form TCSP2 cannot be accepted late. You must immediately file a brand-new application (Form TCSP1 with full fees) and cease all regulated TCSP services once your existing licence expires until the new licence is granted.",
     "faq5_q": "5. We just received a Companies Registry onsite inspection notice — can ECANET assist urgently?",
-    "faq5_a": "Yes. We provide rapid pre-inspection triage — reviewing your AML manual, IRA, training logs, and sampled client CDD/EDD files, preparing a structured remediation plan, and coaching your CO/MLRO ahead of the CR visit."
+    "faq5_a": "Yes. We provide rapid pre-inspection triage — reviewing your AML manual, IRA, training logs, and sampled client CDD/EDD files, preparing a structured remediation plan, and coaching your CO/MLRO ahead of the CR visit.",
+    "nav_lic_fund": "HK OFC & LPF Fund Setup",
+    "cross_fund_t": "HK OFC & LPF Fund Setup",
+    "cross_fund_d": "OFC vs. LPF structuring, Type 9 alignment, SFC grant support & FMCC/AML buildout.",
+    "opt_fund": "Hong Kong OFC / LPF Fund Setup & Compliance (with Type 9 Alignment)"
   }
 };
 

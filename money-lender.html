@@ -1073,9 +1073,11 @@
     /* Cross-License Matrix Strip */
     .cross-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
     }
+    .cross-grid .cross-card { padding: 20px 18px; }
+    .cross-grid .cross-name { font-size: 17.5px; }
     .cross-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
@@ -1420,13 +1422,17 @@
         <a href="index.html" class="nav-link" data-i18n="nav_home">返回主頁</a>
         <div class="nav-dropdown" id="licDropdown">
           <button type="button" class="nav-drop-btn" onclick="document.getElementById('licDropdown').classList.toggle('open')">
-            <span data-i18n="nav_licenses">香港牌照服務</span>
+            <span data-i18n="nav_licenses">香港牌照與基金</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="nav-drop-menu">
-            <a href="index.html#services" class="drop-item">
+            <a href="index.html#sp-04" class="drop-item">
               <span data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</span>
               <span class="drop-tag">SFC</span>
+            </a>
+            <a href="ofc-lpf-fund.html" class="drop-item">
+              <span data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</span>
+              <span class="drop-tag">OFC / LPF</span>
             </a>
             <a href="insurance-broker.html" class="drop-item">
               <span data-i18n="nav_lic_ia">IA 保險經紀公司牌照</span>
@@ -1465,8 +1471,9 @@
   <!-- MOBILE DRAWER -->
   <div class="mobile-drawer" id="mobileDrawer">
     <a href="index.html" data-i18n="nav_home">返回主頁</a>
-    <div class="m-group-title" data-i18n="nav_licenses">香港牌照服務</div>
-    <a href="index.html#services" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <div class="m-group-title" data-i18n="nav_licenses">香港牌照與基金</div>
+    <a href="index.html#sp-04" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="ofc-lpf-fund.html" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
     <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
     <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
     <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -1925,10 +1932,16 @@
       </div>
 
       <div class="cross-grid">
-        <a href="index.html#services" class="cross-card">
+        <a href="index.html#sp-04" class="cross-card">
           <div class="cross-reg">SFC · Cap. 571</div>
           <div class="cross-name" data-i18n="cross_sfc_t">證監會 SFC 牌照（第 1、4、9 類等）</div>
           <div class="cross-desc" data-i18n="cross_sfc_d">專精第 1、4、9 類受規管活動牌照申請、RO/MIC 架構、巡查應對與持續合規。</div>
+          <span class="cross-link" data-i18n="cross_go">瀏覽詳情 →</span>
+        </a>
+        <a href="ofc-lpf-fund.html" class="cross-card">
+          <div class="cross-reg">SFC / CR · OFC &amp; LPF</div>
+          <div class="cross-name" data-i18n="cross_fund_t">香港 OFC &amp; LPF 基金設立</div>
+          <div class="cross-desc" data-i18n="cross_fund_d">OFC 與 LPF 架構選型、監管要求、第 9 類聯動、資助計劃及 FMCC／AML 建制。</div>
           <span class="cross-link" data-i18n="cross_go">瀏覽詳情 →</span>
         </a>
         <a href="insurance-broker.html" class="cross-card">
@@ -2025,6 +2038,7 @@
                   <option value="Insurance Broker Licence (IA)" data-i18n="opt_ia">香港保險經紀公司牌照（保監局 IA）</option>
                   <option value="TCSP Licence (CR)" data-i18n="opt_tcsp">香港 TCSP 信託或公司服務牌照（公司註冊處）</option>
                   <option value="Money Lender Licence (Cap. 163)" selected data-i18n="opt_ml">香港放債人牌照（申請／續牌／2026 新規合規）</option>
+                  <option value="Hong Kong OFC / LPF Fund Setup" data-i18n="opt_fund">香港 OFC / LPF 基金設立與合規（含第 9 類聯動）</option>
                   <option value="SFC Licensing / Inspection" data-i18n="opt_sfc">證監會 SFC 牌照（1/4/9 類等）及巡查應對</option>
                   <option value="Ongoing Compliance / AML / CoSec & Accounting" data-i18n="opt_ongoing">持續合規／AML 制度／公司會計與公司秘書</option>
                 </select>
@@ -2056,7 +2070,8 @@
         </div>
         <div class="footer-nav">
           <a href="index.html" data-i18n="nav_home">返回主頁</a>
-          <a href="index.html#services" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+          <a href="index.html#sp-04" data-i18n="nav_lic_sfc">SFC 證監會牌照（1/4/9 類等）</a>
+    <a href="ofc-lpf-fund.html" data-i18n="nav_lic_fund">香港 OFC &amp; LPF 基金設立</a>
           <a href="insurance-broker.html" data-i18n="nav_lic_ia">IA 保險經紀公司牌照</a>
           <a href="tcsp-license.html" data-i18n="nav_lic_tcsp">TCSP 信託及公司服務牌照</a>
           <a href="money-lender.html" data-i18n="nav_lic_ml">香港放債人牌照</a>
@@ -2085,7 +2100,7 @@
   "tc": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "返回主頁",
-    "nav_licenses": "香港牌照服務",
+    "nav_licenses": "香港牌照與基金",
     "nav_lic_sfc": "SFC 證監會牌照（1/4/9 類等）",
     "nav_lic_ia": "IA 保險經紀公司牌照",
     "nav_lic_tcsp": "TCSP 信託及公司服務牌照",
@@ -2313,12 +2328,16 @@
     "faq4_q": "4. 新申請牌照需要出庭嗎？ECANET 會如何協助？",
     "faq4_a": "一般情況下，若警務處完成調查後不提出反對，牌照法庭聆訊程序相對簡明，但公司獲授權董事仍須按法庭指示出席聆訊或處理程序。ECANET 會在前期把申請文件及警務處查詢處理妥當，並為董事提供詳盡的出庭前輔導；如個案涉及複雜反對意見或客戶希望由律師代表出庭，我們可協同香港執業律師跟進。",
     "faq5_q": "5. 買一間現成的「持牌放債人公司」會比重新申請更快嗎？有什麼風險？",
-    "faq5_a": "收購現有持牌公司雖可縮短初期等待時間，但絕非毫無風險——買方必須核查原公司是否有潛在債務、過往違反發牌條件（如舊有諮詢人或催收投訴）、處所地址是否須重新向法庭加簽、牌照剩餘有效期，並須於變更董事及控權人後 21 日內依第 17 條書面通知註冊處及警務處（同時可能觸發續牌嚴審）。ECANET 可同時協助您評估「新申請 vs. 收購盡職審查」的成本與風險。"
+    "faq5_a": "收購現有持牌公司雖可縮短初期等待時間，但絕非毫無風險——買方必須核查原公司是否有潛在債務、過往違反發牌條件（如舊有諮詢人或催收投訴）、處所地址是否須重新向法庭加簽、牌照剩餘有效期，並須於變更董事及控權人後 21 日內依第 17 條書面通知註冊處及警務處（同時可能觸發續牌嚴審）。ECANET 可同時協助您評估「新申請 vs. 收購盡職審查」的成本與風險。",
+    "nav_lic_fund": "香港 OFC & LPF 基金設立",
+    "cross_fund_t": "香港 OFC & LPF 基金設立",
+    "cross_fund_d": "OFC 與 LPF 架構選型、監管要求、第 9 類聯動、資助計劃及 FMCC／AML 建制。",
+    "opt_fund": "香港 OFC / LPF 基金設立與合規（含第 9 類聯動）"
   },
   "sc": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "返回主页",
-    "nav_licenses": "香港牌照服务",
+    "nav_licenses": "香港牌照与基金",
     "nav_lic_sfc": "SFC 证监会牌照（1/4/9 类等）",
     "nav_lic_ia": "IA 保险经纪公司牌照",
     "nav_lic_tcsp": "TCSP 信托及公司服务牌照",
@@ -2546,12 +2565,16 @@
     "faq4_q": "4. 新申请牌照需要出庭吗？ECANET 会如何协助？",
     "faq4_a": "一般情况下，若警务处完成调查后不提出反对，牌照法庭聆讯程序相对简明，但公司获授权董事仍须按法庭指示出席聆讯或处理程序。ECANET 会在前期把申请文件及警务处查询处理妥当，并为董事提供详尽的出庭前辅导；如个案涉及复杂反对意见或客户希望由律师代表出庭，我们可协同香港执业律师跟进。",
     "faq5_q": "5. 买一间现成的「持牌放债人公司」会比重新申请更快吗？有什么风险？",
-    "faq5_a": "收购现有持牌公司虽可缩短初期等待时间，但绝非毫无风险——买方必须核查原公司是否有潜在债务、过往违反发牌条件（如旧有咨询人或催收投诉）、处所地址是否须重新向法庭加签、牌照剩余有效期，并须于变更董事及控权人后 21 日内依第 17 条书面通知注册处及警务处（同时可能触发续牌严审）。ECANET 可同时协助您评估「新申请 vs. 收购尽职审查」的成本与风险。"
+    "faq5_a": "收购现有持牌公司虽可缩短初期等待时间，但绝非毫无风险——买方必须核查原公司是否有潜在债务、过往违反发牌条件（如旧有咨询人或催收投诉）、处所地址是否须重新向法庭加签、牌照剩余有效期，并须于变更董事及控权人后 21 日内依第 17 条书面通知注册处及警务处（同时可能触发续牌严审）。ECANET 可同时协助您评估「新申请 vs. 收购尽职审查」的成本与风险。",
+    "nav_lic_fund": "香港 OFC & LPF 基金设立",
+    "cross_fund_t": "香港 OFC & LPF 基金设立",
+    "cross_fund_d": "OFC 与 LPF 架构选型、监管要求、第 9 类联动、资助计划及 FMCC／AML 建制。",
+    "opt_fund": "香港 OFC / LPF 基金设立与合规（含第 9 类联动）"
   },
   "en": {
     "brand_sub": "INDEPENDENT COMPLIANCE ADVISORY",
     "nav_home": "Home",
-    "nav_licenses": "HK Licences",
+    "nav_licenses": "HK Licences & Funds",
     "nav_lic_sfc": "SFC Licences (Types 1/4/9 & More)",
     "nav_lic_ia": "IA Insurance Broker Licence",
     "nav_lic_tcsp": "TCSP Licence (CR)",
@@ -2779,7 +2802,11 @@
     "faq4_q": "4. Must a director attend the Licensing Court hearing, and how does ECANET help?",
     "faq4_a": "Where Police raise no objection, Licensing Court hearings are generally straightforward, though an authorised director typically attends per court directions. ECANET manages application preparation, Police queries, and thorough director pre-hearing coaching — and coordinates with practising Hong Kong solicitors whenever legal advocacy or complex hearing representation is required.",
     "faq5_q": "5. Is acquiring an existing licensed money lender faster than applying fresh — and what are the risks?",
-    "faq5_a": "Buying a licensed company can shorten launch lead time, but carries hidden risks: legacy liabilities, undisclosed condition breaches, premises endorsement requirements, short remaining licence validity, and mandatory 21-day s. 17 notifications to CR and Police (which may trigger heightened renewal scrutiny). ECANET can assist with both fresh applications and pre-acquisition compliance due diligence."
+    "faq5_a": "Buying a licensed company can shorten launch lead time, but carries hidden risks: legacy liabilities, undisclosed condition breaches, premises endorsement requirements, short remaining licence validity, and mandatory 21-day s. 17 notifications to CR and Police (which may trigger heightened renewal scrutiny). ECANET can assist with both fresh applications and pre-acquisition compliance due diligence.",
+    "nav_lic_fund": "HK OFC & LPF Fund Setup",
+    "cross_fund_t": "HK OFC & LPF Fund Setup",
+    "cross_fund_d": "OFC vs. LPF structuring, Type 9 alignment, SFC grant support & FMCC/AML buildout.",
+    "opt_fund": "Hong Kong OFC / LPF Fund Setup & Compliance (with Type 9 Alignment)"
   }
 };
 
